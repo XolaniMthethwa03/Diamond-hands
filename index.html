@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diamond Hands</title>
+<meta name="description" content="A 45 second game about holding your nerve when the market drops. Fake money, real lessons.">
+<meta property="og:type" content="website"><meta property="og:title" content="Diamond Hands"><meta property="og:description" content="A 45 second game about holding your nerve when the market drops. Fake money, real lessons.">
+<meta name="twitter:card" content="summary">
+<style>:root{--bg:#12211F;--sf:#1D332F;--tx:#EAF0EC;--up:#5CD39A;--dn:#FF8F77;--ac:#F2B544;--mu:#A3B8B1;--on:#12211F;--ln:#40605A;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#EEF2F0;--sf:#FFFFFF;--tx:#1B2B28;--up:#1B7A4E;--dn:#B3362F;--ac:#8A5A00;--mu:#52645F;--on:#FFFFFF;--ln:#B9C8C3;color-scheme:light}}
+:root[data-theme=light]{--bg:#EEF2F0;--sf:#FFFFFF;--tx:#1B2B28;--up:#1B7A4E;--dn:#B3362F;--ac:#8A5A00;--mu:#52645F;--on:#FFFFFF;--ln:#B9C8C3;color-scheme:light}
+html,body{height:100%;margin:0}
+body{--tone:var(--bg);background:color-mix(in srgb,var(--tone) 24%,var(--bg));color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background-color 2.4s}
+body.rm{transition:none}@media(prefers-reduced-motion:reduce){body{transition:none}}
+body[data-ph=calm]{--tone:#4FA58A}body[data-ph=euphoria]{--tone:#E8A92B}body[data-ph=wobble]{--tone:#7C8FA6}body[data-ph=panic]{--tone:#C2453B}body[data-ph=bottom]{--tone:#5C7490}body[data-ph=recovery]{--tone:#8DB04A}
+main{height:100%}
+.s{display:flex;flex-direction:column;gap:10px;height:100%;max-width:480px;margin:0 auto;padding:14px 18px;box-sizing:border-box;overflow:auto;position:relative}
+[hidden]{display:none!important}
+h1{font:700 3.1rem/1 var(--serif);letter-spacing:-.01em;margin:.5em 0 .1em}
+h2{font:700 2.1rem/1.1 var(--serif);margin:.2em 0}
+h1+.k{font:italic 1.2rem/1.3 var(--serif);margin:0 0 6px}
+ol{margin:0;padding-left:1.3em}li{margin:.35em 0}
+.k{font-weight:700;margin:0}.m{color:var(--mu);font-size:.82rem;line-height:1.4;margin:0}
+.b{padding:15px;border:2px solid transparent;border-radius:16px;background:var(--tx);color:var(--bg);font:700 1rem system-ui}
+.g{background:transparent;color:var(--tx);border-color:var(--ln)}
+.b:disabled{opacity:.38}.b:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,#hz:focus-visible,#st:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
+label{display:flex;gap:8px;align-items:center}
+#mood{display:flex;gap:6px}#mood span{flex:1;text-align:center;padding:5px;border-radius:999px;background:var(--sf);color:var(--mu);font-size:.8rem}
+#mood .a{background:var(--tx);color:var(--bg);font-weight:700}
+#bal,#nv{font:700 2.8rem/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}#nv{font-size:2.2rem}
+#chg,#nc{font-weight:700;margin-top:4px}
+.u{color:var(--up)}.d{color:var(--dn)}
+#cw{flex:1;min-height:120px}canvas{width:100%;height:100%;display:block}
+#chat{min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font-size:.92rem}
+#chat div{align-self:flex-start;max-width:88%;background:var(--sf);padding:6px 12px;border-radius:4px 16px 16px 16px;line-height:1.3}
+#chat b{display:block;font-size:.76rem;color:color-mix(in srgb,var(--h,var(--mu)) 70%,var(--tx))}
+.n0{--h:#C0572B}.n1{--h:#2F7FB5}.n2{--h:#8A5CB5}.n3{--h:#2E9A6B}.n4{--h:#C0872A}.n5{--h:#B5477A}
+#hz{width:120px;height:120px;border-radius:50%;margin:4px auto;border:4px solid var(--ac);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;background:var(--sf);font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;flex:none}
+#hz.on{background:var(--ac);color:var(--on)}
+.f{display:flex;justify-content:space-between;align-items:center}.f button{padding:8px 14px;border-radius:10px}
+#ov,#no{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:2rem;font-weight:700}
+.two{display:flex;gap:10px}.two div{flex:1;background:var(--sf);border-radius:16px;padding:12px}.two b{display:block;font:700 1.4rem var(--serif);font-variant-numeric:lining-nums tabular-nums}
+#rc{height:150px;flex:none}
+.sr{position:absolute;left:-9999px}
+.r{display:flex;gap:10px}.r button{flex:1;padding:20px;font-size:1.25rem}
+#by,#nbuy{background:var(--up);color:var(--on)}#sl,#nsell{color:var(--dn);border-color:var(--dn)}
+#nb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:440px;box-sizing:border-box;background:var(--tx);color:var(--bg);font:700 1rem/1.3 var(--serif);padding:11px 14px;border-radius:10px;z-index:5}
+#rows{display:flex;flex-direction:column;gap:6px}
+.as{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--sf);border-radius:14px;padding:8px 12px;cursor:pointer;min-height:44px}
+.as button{display:none}.as.sel{outline:2px solid var(--tx)}
+#no{font-size:1.1rem;padding:24px;text-align:center}
+#shp{position:fixed;inset:0;max-width:480px;margin:auto;background:var(--bg);padding:16px 18px;display:flex;flex-direction:column;gap:10px;overflow:auto;z-index:6;box-sizing:border-box}
+#si{width:100%;max-width:220px;align-self:center;border-radius:12px}
+#act{position:sticky;bottom:0;background:var(--bg);padding:8px 0 4px;display:flex;flex-direction:column;gap:8px}
+#amw{display:flex;align-items:center;gap:8px;font-weight:700}#amw label{white-space:nowrap}
+#amt{flex:1;min-width:0;font:700 1.25rem var(--serif);padding:8px 10px;border-radius:12px;border:2px solid var(--ln);background:var(--sf);color:var(--tx)}#amt:focus-visible{outline:3px solid var(--tx)}
+#chips{display:flex;gap:6px;flex-wrap:wrap}#chips button{padding:7px 12px;border:2px solid var(--ln);border-radius:999px;background:transparent;color:var(--tx);font:700 .85rem system-ui}
+#st{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;line-height:1.45;min-height:11rem;resize:vertical;background:var(--sf);color:var(--tx);border:2px solid var(--ln);border-radius:14px;padding:12px}
+#shp{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+#soc{display:grid;grid-template-columns:1fr 1fr;gap:10px}#soc .b{padding:16px;font-size:1.1rem}#soc #nat{grid-column:1/-1;padding:22px;font-size:1.3rem}#soc #sd{grid-column:1/-1;padding:20px;font-size:1.2rem}#soc #nat+a{margin-top:0}
+a.b{display:block;box-sizing:border-box;text-align:center;text-decoration:none}
+</style></head><body><main>
+<section id="T" class="s">
+<h1>Diamond Hands</h1>
+<p class="k">The hardest part of investing is your thumb.</p>
+<ol><li>You have R100 000 of fake money. Tap Buy to invest.</li><li>Tap Sell to get out. Tap Buy to get back in.</li><li>Your family will have opinions. Every crash is different. Good luck.</li></ol>
+<button id="go" class="b">Play the crash</button>
+<button id="dl" class="b g">Daily crash (same for everyone today)</button>
+<button id="nw" class="b g">Breaking News (5 minutes)</button>
+<button id="kd" class="b g">Kid Mode: Plant the Acorns</button>
+<label><input type="checkbox" id="rm"> Reduce motion</label>
+<label><input type="checkbox" id="calm"> Calm Mode (half speed)</label>
+<label><input type="checkbox" id="snd" checked> Sound</label>
+<p id="best" class="m"></p>
+<p class="m">Educational game with fake money and made-up companies. Prices and news effects are stylised, not predictions. Not financial advice. No fees are charged in this game.</p>
+</section>
+<section id="P" class="s" hidden>
+<div id="mood"><span>Greedy</span><span>Calm</span><span>Fearful</span></div>
+<div id="mq" class="m"></div>
+<div><div id="bal"></div><div id="chg"></div></div>
+<div id="cw"><canvas id="cv"></canvas></div>
+<div id="chat" aria-hidden="true"></div>
+<p id="hzt" class="k" style="text-align:center;margin:0"></p><div id="hz" hidden></div>
+<div class="r"><button id="by" class="b">Buy</button><button id="sl" class="b g">Sell</button></div>
+<div class="f"><span id="tm"></span><button id="pz" class="g" hidden>Pause</button></div>
+<div id="ov" hidden><p id="ot"></p><button id="ob" class="b">Resume</button></div>
+<div id="live" class="sr" aria-live="polite"></div>
+</section>
+<section id="R" class="s" hidden>
+<h2 id="rv"></h2><p id="rhd" class="k"></p><p id="rb" style="margin:0;white-space:pre-line"></p>
+<div class="two"><div>You<b id="ry"></b></div><div>Holding<b id="rho"></b></div></div>
+<p id="rd" class="k"></p>
+<div id="rc"><canvas id="rcv"></canvas></div>
+<p id="rw" class="m"></p>
+<button id="sh" class="b">Share my result</button><button id="ag" class="b g">Try again</button><button id="mn" class="b g">Menu</button>
+<p id="dc" class="m">Educational game with fake money. Not financial advice.</p>
+<div id="shp" hidden role="dialog" aria-modal="true" aria-label="Share my result"><p class="k" style="font-size:1.2rem">Share my result</p><label for="st" class="m">Your message. You can change it before you share.</label><textarea id="st" rows="8" maxlength="700"></textarea><div id="soc"><button id="nat" class="b" hidden>Share with picture</button><button id="sd" class="b g" hidden>Save picture to my phone</button><a id="wa" class="b" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="li" class="b" target="_blank" rel="noopener noreferrer">LinkedIn</a><a id="xx" class="b" target="_blank" rel="noopener noreferrer">X</a></div><div class="r"><button id="cp" class="b g">Copy text</button></div><p id="sm" class="m" role="status"></p><img id="si" alt="Your result card with the verdict, time held, difference from holding and a small chart" hidden><button id="sx" class="b g">Close</button></div>
+<div id="lv2" class="sr" aria-live="polite"></div>
+</section>
+<section id="N" class="s" hidden>
+<div class="f"><div><div id="nv"></div><div id="nc"></div></div><span id="ns" class="m"></span></div>
+<div id="rows"></div>
+
+<p class="k">Newsfeed</p><ul id="feed" style="margin:0;padding-left:18px;font-size:.85rem"></ul>
+<div id="act"><p id="nsel" class="m"></p><div id="amw"><label for="amt">Buy with R</label><input id="amt" inputmode="numeric" autocomplete="off" value="100 000"></div><div id="chips"><button class="g" data-a="50000">R50 000</button><button class="g" data-a="100000">R100 000</button><button class="g" data-a="250000">R250 000</button><button class="g" data-a="all">All cash</button></div><div class="r"><button id="nbuy" class="b">Buy</button><button id="nsell" class="b g">Sell</button></div></div>
+<div id="no"><p>Breaking News: 5 minutes, five made-up investments and R1 000 000 in cash. Tap a row to pick an investment, set how much to buy with, then tap Buy. Sell cashes out that whole investment in one tap. Some headlines are rumours or noise.</p><button id="p1" class="b">Start</button></div>
+</section><div id="nb" role="status" aria-live="polite" hidden></div></main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const show=id=>{['T','P','R','N'].forEach(x=>$('#'+x).hidden=x!=id);if(id!=='P')delete document.body.dataset.ph};
+let K=false,MODE='1',G=null,SH='',CARD=null;const R=n=>{const r=Math.round(n);if(K)return Math.round(r/1000)+' acorns';return(r<0?'R-':'R')+Math.abs(r).toString().replace(/\B(?=(\d{3})+$)/g,' ')};
+/* ===== Engine (ported from the spec's reference code; pure, seeded) ===== */
+const CFG={fear:.15,greed:.2,look:90,pan:.05,dip:.02,chs:.02,tw:6,dia:.95};
+const SK=[[0,100],[120,118],[200,82],[260,66],[330,92],[450,112]];
+function mulberry32(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+function gaussian(r){let u=0;while(u===0)u=r();const v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function skAt(sk,t){for(let i=1;i<sk.length;i++)if(t<=sk[i][0]){const[t0,p0]=sk[i-1],[t1,p1]=sk[i];return p0+(p1-p0)*(t-t0)/(t1-t0)}return sk[sk.length-1][1]}
+function jit(sk,r,tj=.08,dj=.08){const p0=sk[0][1];return sk.map(([t,p],i)=>{if(!i)return[t,p];let nt=t;if(i<sk.length-1){const g=Math.min(t-sk[i-1][0],sk[i+1][0]-t);nt=Math.round(t+(r()*2-1)*tj*g)}return[nt,p0+(p-p0)*(1+(r()*2-1)*dj)]})}
+function ou(r,n,s,th){const x=[0];for(let t=1;t<=n;t++)x.push((1-th)*x[t-1]+s*gaussian(r));return x}
+function genPath(base,seed,s=.006,th=.1){const r=mulberry32(seed),sk=jit(base,r,.2,.3),n=sk[sk.length-1][0],z=ou(r,n,s,th),p=[];for(let t=0;t<=n;t++)p.push(Math.round(skAt(sk,t)*Math.exp(z[t])*100)/100);return p}
+function runSession(P,actions,v0){const A=[...actions].sort((a,b)=>a.tick-b.tick);let cash=0,units=v0/P[0],k=0,trades=0,inv=0;const values=[],log=[];
+ for(let t=0;t<P.length;t++){while(k<A.length&&A[k].tick===t){const a=A[k++];
+  if(a.type==='sell'&&units>0){cash=units*P[t];units=0;trades++;log.push({tick:t,type:'sell'})}
+  else if(a.type==='buy'&&cash>0){units=cash/P[t];cash=0;trades++;log.push({tick:t,type:'buy'})}}
+  if(units>0)inv++;values.push(cash+units*P[t])}
+ return{values,log,trades,investedShare:inv/P.length,final:values[values.length-1]}}
+function maxDD(s){let pk=s[0],pt=0,b={depth:0,peakTick:0,troughTick:0};for(let t=0;t<s.length;t++){if(s[t]>pk){pk=s[t];pt=t}const d=s[t]/pk-1;if(d<b.depth)b={depth:d,peakTick:pt,troughTick:t}}return b}
+const bhFinal=(P,v)=>v*P[P.length-1]/P[0];
+function fearZone(P,dd){let pk=P[0];return P.map(p=>{pk=Math.max(pk,p);return p<=(1-dd)*pk})}
+function greedZone(P,lb,rise){return P.map((p,t)=>t>=lb&&p>=(1+rise)*P[t-lb])}
+function verdict(P,s){const V0=s.values[0],reg=bhFinal(P,V0)-s.final,fz=fearZone(P,CFG.fear),gz=greedZone(P,CFG.look,CFG.greed);
+ const sf=s.log.some(a=>a.type==='sell'&&fz[a.tick]),bf=s.log.some(a=>a.type==='buy'&&fz[a.tick]),bg=s.log.some(a=>a.type==='buy'&&gz[a.tick]);
+ if(s.investedShare>=CFG.dia)return'Diamond Hands';if(s.trades>=CFG.tw)return'Twitchy Thumb';
+ if(sf&&reg>=CFG.pan*V0)return'Panic Seller';if(bf&&reg<=-CFG.dip*V0)return'Dip Hunter';if(bg&&reg>=CFG.chs*V0)return'Chaser';if(s.log.some(a=>a.type==='sell')&&reg<=-CFG.dip*V0)return'Smart Exit';return'Wobbler'}
+/* ===== Content (data) ===== */
+const M={
+up:["Uncle Sipho|Told you. My portfolio is flying. Lunch is on me!","Cousin Thabo|Put my whole December bonus in. Easy money.","Aunty Lerato|Is it too late to jump in?","Pieter|It’s not luck, it’s skill. Just saying.","Zee|can I invest my pocket money??","Gogo|I keep my savings in the tin. Is that silly?"],
+wobble:["Aunty Lerato|Why is everything red today?","Cousin Thabo|Small dip. Buy more!","Uncle Sipho|Hmm. Maybe I should sell a little...","Pieter|Markets go up and down. Relax.","Zee|my screen is all red did I break it","Gogo|Tea is ready. Come and sit."],
+panic:["Uncle Sipho|SELL EVERYTHING NOW!!!","Aunty Lerato|Someone call the bank!","Cousin Thabo|I’m out. Never investing again.","Gogo|Is my pension gone??","Pieter|(typing...)","Zee|why is everyone shouting","Uncle Sipho|I sold. Sleeping like a baby. (not sleeping)","Cousin Thabo|Should I sell my car to cover this?","Aunty Lerato|Forwarded: DOOMSDAY COMING, WITHDRAW CASH NOW"],
+bottom:["Gogo|The tin is still full. Tea?","Cousin Thabo|Is this the bottom or the start of the bottom?","Pieter|I bought a little. My hands are shaking.","Zee|uncle why did you sell","Aunty Lerato|Wait. Is it going up??"],
+recovery:["Uncle Sipho|I always knew it would come back.","Aunty Lerato|It’s rising again? I sold last week!","Cousin Thabo|Buying back in. Higher price, same me.","Pieter|Time in the market, people.","Zee|isn’t that what Gogo said","Gogo|I did nothing. It worked."]};
+const PH=[[30,'calm'],[120,'euphoria'],[200,'wobble'],[260,'panic'],[330,'bottom'],[451,'recovery']];
+let PHS=[];const phase=t=>PHS[t]||'calm';
+const SKS=[[[0,100],[120,118],[200,82],[260,66],[330,92],[450,112]],[[0,100],[100,120],[170,78],[230,92],[300,60],[380,80],[450,98]],[[0,100],[150,125],[230,70],[300,64],[450,72]],[[0,100],[200,130],[330,160],[450,185]],[[0,100],[80,112],[130,88],[170,98],[260,125],[450,140]],[[0,100],[150,96],[300,80],[450,62]],[[0,100],[250,150],[300,70],[380,90],[450,105]]];
+const pickSK=seed=>SKS[Math.floor(mulberry32(seed^0xabcdef)()*SKS.length)];
+function phases(P){let pk=P[0],hf=false;return P.map((p,t)=>{pk=Math.max(pk,p);const d=1-p/pk,m=P[Math.max(0,t-10)];if(d>=.15)hf=true;if(t<25)return'calm';if(d>=.2)return p<m?'panic':'bottom';if(d>=.08)return p<m?'wobble':(hf?'recovery':'wobble');if(P[Math.max(0,t-60)]*1.1<=p)return'euphoria';return hf?'recovery':'calm'})}
+const PHN={calm:'Calm.',euphoria:'Prices are rising.',wobble:'The market is wobbling.',panic:'Panic. Prices are falling fast.',bottom:'The turn.',recovery:'Recovery.'};
+const MQ=['“Today I’ll pay anything for this!”','“Fair prices today. Business as usual.”','“I’d practically give it away today!”'];
+const MK={up:["Magpie|Ooh, shiny! Get more, get more!","Owl|Hoo... what a lovely day.","Fox|Nice and sunny. I’m watching.","Duck|Quack! Everything is growing!","Beaver|Plant! Dig up! Plant again!","Rabbit|Look at all those acorns!"],wobble:["Rabbit|Why is the sky so grey?","Magpie|Just a little wind. Get more!","Beaver|Maybe I should dig them up...","Duck|Quack? Maybe yes? Maybe no?","Fox|Hmm. The clouds are coming.","Owl|Hoo... storms pass."],panic:["Rabbit|RUN! The sky is falling!","Rabbit|I’m hiding everything!","Beaver|Dig up! Dig up! Dig up!","Magpie|I’m out. No more acorns!","Duck|Quack?? Where is everyone going?","Fox|Storm sale on acorns... interesting.","Rabbit|The tree is wobbling!","Duck|Quack! Too windy!","Beaver|Dig up! Plant again! Dig up!"],bottom:["Owl|The tree is still standing.","Fox|I found acorns on sale. Clever me.","Rabbit|Wait. Is the rain stopping?","Duck|Quack. Maybe it’s over?","Beaver|Should I plant again?"],recovery:["Owl|Hoo... I told you. Storms pass.","Rabbit|The tree is growing again! I hid mine!","Magpie|Shiny again! Get more!","Fox|Told you. Patience.","Duck|Quack! Sunshine!","Beaver|Plant! Plant! Plant!"]};
+const KA={'Diamond Hands':['Calm Owl','Hoo... storms pass. You kept holding!'],'Panic Seller':['Jumpy Rabbit','You hid your acorns in the storm. Staying calm would have grown more.'],'Dip Hunter':['Clever Fox','You found acorns on sale after the storm. Clever!'],'Chaser':['Greedy Magpie','You grabbed shiny acorns too late.'],'Twitchy Thumb':['Busy Beaver','Plant! Dig up! Plant again! That was a lot of work.'],'Smart Exit':['Clever Squirrel','You hid your acorns at the right time. It does not always work out.'],'Wobbler':['Wobbly Duck','Quack? Maybe yes? Maybe no?']};
+const EV1=[[100,'Markets hit a record high','up'],[150,'Rate worries rattle investors','dn'],[205,'Global sell-off deepens','dn'],[240,'Rumour: another bank in trouble','dn'],[265,'Bargain hunters step in','up'],[335,'Recovery gathers pace','up']];
+const EVK=[[100,'Sunny day! The tree grows.','up'],[150,'Strong wind is coming.','dn'],[205,'The storm is here!','dn'],[265,'The rain is slowing down.','up'],[335,'The sun comes back!','up']];
+const HL={euphoria:['Markets hit a record high','Investors pile in as prices soar','Everyone is talking about the market'],wobble:['Rate worries rattle investors','Prices slip as traders turn cautious','Surprise data spooks the market'],panic:['Global sell-off deepens','Panic selling hits the market','Rumour: another bank in trouble'],bottom:['Bargain hunters step in','Prices steady after the fall','Is the worst over? Experts split'],recovery:['Recovery gathers pace','Buyers return as fear fades','Prices climb back']};
+const HK={euphoria:['Sunny day! The tree grows.'],wobble:['Strong wind is coming.'],panic:['The storm is here!'],bottom:['The rain is slowing down.'],recovery:['The sun comes back!']};
+function evs(seed,kid){const r=mulberry32(seed^0x51ed270b),H=kid?HK:HL,o=[];let last='',lt=-99;for(let t=0;t<PHS.length;t++){const p=PHS[t];if(p!==last){if(p!=='calm'&&t-lt>=25){const a=H[p];o.push([t,a[Math.floor(r()*a.length)],p==='euphoria'||p==='recovery'||p==='bottom'?'up':'dn']);lt=t}last=p}}return o}
+function plan(seed,kid){const B=kid?MK:M,r=mulberry32(seed^0x9e3779b9),used=new Set(),out=[];let t=8;
+ while(t<450){const p=phase(t),k=(p==='calm'||p==='euphoria')?'up':p,c=B[k].filter(x=>!used.has(x));
+  const[lo,hi]=p==='panic'?[3,6]:k==='up'?[8,15]:[6,12];
+  if(c.length){const m=c[Math.floor(r()*c.length)];used.add(m);out.push([t,m])}
+  t+=lo+Math.floor(r()*(hi-lo+1))}return out}
+/* ===== UI layer ===== */
+let S=null,best=0,AC=null;
+try{best=+localStorage.getItem('dh_best')||0}catch(e){}
+const upBest=()=>$('#best').textContent=best?'Best hold: '+best.toFixed(1)+' of 45 seconds':'';upBest();
+const RM=()=>$('#rm').checked||matchMedia('(prefers-reduced-motion: reduce)').matches;
+function plot(cv,ss,cols,base,N){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ const c=cv.getContext('2d'),cs=getComputedStyle(document.documentElement);c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+ let lo=1e9,hi=-1e9;ss.forEach(s=>s.forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v)}));
+ if(hi-lo<base*.3){const m=(hi+lo)/2;lo=m-base*.15;hi=m+base*.15}const pd=(hi-lo)*.08;lo-=pd;hi+=pd;
+ N=N||ss[0].length-1;const X=i=>i/N*w,Y=v=>h-(v-lo)/(hi-lo)*h;
+ if(base>lo&&base<hi){c.setLineDash([3,5]);c.strokeStyle=cs.getPropertyValue('--mu');c.lineWidth=1;c.beginPath();c.moveTo(0,Y(base));c.lineTo(w,Y(base));c.stroke();c.setLineDash([])}
+ for(let k=ss.length-1;k>=0;k--){const s=ss[k],col=cs.getPropertyValue('--'+cols[k]).trim();c.strokeStyle=col;c.lineWidth=k?1.6:3;c.lineJoin=c.lineCap='round';c.setLineDash(k?[1,6]:[]);c.beginPath();s.forEach((v,i)=>i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v)));c.stroke();
+  if(!k){c.lineTo(X(s.length-1),h);c.lineTo(0,h);c.closePath();c.globalAlpha=.12;c.fillStyle=col;c.fill();c.globalAlpha=1}}}
+function newGame(daily,kid){K=!!kid;MODE='1';let seed=(Math.random()*4294967296)>>>0,day='';
+ if(daily){day=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Johannesburg'}).format(new Date());let h=2166136261;for(const ch of day)h=Math.imul(h^ch.charCodeAt(0),16777619);seed=h>>>0}
+ const P=genPath(pickSK(seed),seed,.004+mulberry32(seed^0x1234567)()*.01);PHS=phases(P);
+ S={seed,daily,day,kid:!!kid,prices:P,acts:[],tick:0,inv:false,want:false,la:-1,pid:null,state:'ready',peak:P[0],dd:0,mood:1,ph:'',chat:plan(seed,kid),ci:0,ev:evs(seed,kid),ei:0,acc:0,last:0,bt:0,sess:runSession(P.slice(0,1),[],1e5)};
+ $('#chat').replaceChildren();$('#ov').hidden=true;[...$('#mood').children].forEach((x,i)=>x.textContent=(K?['Excited','Calm','Scared']:['Greedy','Calm','Fearful'])[i]);$('#by').textContent=K?'Plant':'Buy';$('#sl').textContent=K?'Hide':'Sell';show('P');ui();draw()}
+function rec(){if(S.want!==S.inv&&S.tick!==S.la){S.acts.push({tick:S.tick,type:S.want?'buy':'sell'});S.inv=S.want;S.la=S.tick}}
+function begin(){if(!AC&&$('#snd').checked)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ S.state='playing';S.inv=S.want=true;S.last=performance.now();step();requestAnimationFrame(frame)}
+function press(){if(!S)return;if(S.state==='ready')return begin();if(S.state!=='playing')return;S.want=true;rec();ui()}
+function release(){}
+function say(m){const[a,b]=m.split('|'),d=document.createElement('div'),s=document.createElement('b');s.textContent=a;s.className='n'+[...a].reduce((x,ch)=>x+ch.charCodeAt(0),0)%6;d.append(s,b);const c=$('#chat');c.append(d);while(c.children.length>4)c.firstChild.remove();
+ if(S.ph==='panic'&&!RM()&&navigator.vibrate)try{navigator.vibrate(30)}catch(e){}}
+function step(){const t=S.tick,p=S.prices[t],pr=S.prices.slice(0,t+1);rec();
+ S.sess=runSession(pr,S.acts,1e5);S.peak=Math.max(S.peak,p);S.dd=1-p/S.peak;
+ S.mood=fearZone(pr,CFG.fear)[t]?2:greedZone(pr,CFG.look,CFG.greed)[t]?0:1;
+ const ph=phase(t);if(ph!==S.ph){S.ph=ph;$('#live').textContent=PHN[ph]}
+ while(S.ci<S.chat.length&&S.chat[S.ci][0]<=t)say(S.chat[S.ci++][1]);while(S.ei<S.ev.length&&S.ev[S.ei][0]<=t){const e=S.ev[S.ei++];banner(e[1],e[2]==='up')}ui()}
+function thump(){if(!AC||AC.state==='closed')return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type='sine';o.frequency.value=55;g.gain.setValueAtTime(.3,n);g.gain.exponentialRampToValueAtTime(.001,n+.18);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+.2)}
+function frame(now){if(!S||S.state!=='playing')return;const dt=now-S.last;S.last=now;S.acc+=dt;const ms=$('#calm').checked?200:100;
+ while(S.acc>=ms&&S.tick<450){S.acc-=ms;S.tick++;step()}
+ if(AC&&S.dd>.08){S.bt+=dt;if(S.bt>=60000/(60+90*Math.min(1,S.dd/.4))){S.bt=0;thump()}}
+ draw();if(S.tick>=450)return finish();requestAnimationFrame(frame)}
+function draw(){const up=S.sess.values[S.tick]>=1e5;plot($('#cv'),[S.prices.slice(0,S.tick+1)],[up?'up':'dn'],100,450);
+ const a=S.state==='playing'&&S.ph==='panic'&&!RM()?4*Math.min(1,S.dd/.4):0;
+ $('#cw').style.transform=a?'translate('+(Math.random()*2-1)*a+'px,'+(Math.random()*2-1)*a+'px)':''}
+function ui(){const v=S.sess.values[S.tick],c=(v/1e5-1)*100;$('#bal').textContent=R(v);const e=$('#chg');e.textContent=(c>=0?'▲ up ':'▼ down ')+Math.abs(c).toFixed(1)+'%';e.className=c>=0?'u':'d';
+ [...$('#mood').children].forEach((x,i)=>x.classList.toggle('a',i===S.mood));$('#mq').textContent=K?['The forest is excited!','The forest is calm.','The forest is scared!'][S.mood]:'Mr. Market: '+MQ[S.mood];
+ $('#hzt').textContent=K?(S.state==='ready'?'Tap Plant to put your acorns in the tree':S.want?'Your acorns are planted.':'Your acorns are hidden in the burrow.'):S.state==='ready'?'Tap Buy to invest R100 000':S.want?'You are invested.':'You are in cash.';$('#by').disabled=S.want;$('#sl').disabled=!S.want;
+ $('#hz').classList.toggle('on',S.want);$('#tm').textContent=Math.ceil((450-S.tick)/10)+'s left';
+ document.body.dataset.ph=S.ph||'calm'}
+function ov(t,b){$('#ot').textContent=t;$('#ob').hidden=!b;$('#ov').hidden=false}
+function pause(){if(S&&S.state==='playing'){S.state='paused';ov('Paused',1)}}
+function resume(){if(!S||S.state!=='paused')return;S.state='counting';$('#ob').hidden=true;let n=3;
+ const k=()=>{if(n){$('#ot').textContent=n--;setTimeout(k,1000)}else{$('#ov').hidden=true;S.state='playing';S.last=performance.now();S.acc=0;requestAnimationFrame(frame)}};k()}
+function finish(){S.state='done';const P=S.prices,ss=runSession(P,S.acts,1e5),bh=bhFinal(P,1e5),reg=bh-ss.final,v=verdict(P,ss),fall=-maxDD(P).depth*100,held=ss.investedShare*P.length/10,sl=ss.log.find(a=>a.type==='sell'),sec=sl?Math.round(sl.tick/10):0;
+ const T={'Diamond Hands':['You held.','You stayed invested for '+held.toFixed(1)+' of 45 seconds through a '+fall.toFixed(0)+'% fall. Final value: '+R(ss.final)+'. Not everyone can do this.'],
+ 'Panic Seller':['You let go at second '+sec+'.','You sold during a deep fall and finished '+R(reg)+' behind someone who held. Many experienced investors have done the same.'],
+ 'Dip Hunter':['You bought when others were scared.','You finished '+R(-reg)+' ahead of holding. That is hard to repeat. The bottom is only obvious later.'],
+ 'Chaser':['You jumped in after the rise.','Buying after a big rally cost you '+R(reg)+' compared with holding. The crowd is loudest at the top.'],
+ 'Twitchy Thumb':[ss.trades+' trades in 45 seconds.','Lots of action, lots of stress. Holding would have given '+R(bh)+'.'],
+ 'Smart Exit':['You got out in time.','You finished '+R(-reg)+' ahead of holding. Sometimes selling is right. Telling the difference is the hard part.'],'Wobbler':['You wobbled.','A bit of selling, a bit of buying, an in-between result. Next time, decide before the chat starts shouting.']}[v];
+ $('#rv').textContent=v;$('#rhd').textContent=T[0];$('#rb').textContent=T[1];$('#ry').textContent=R(ss.final);$('#rho').textContent=R(bh);
+ $('#rd').textContent=Math.abs(reg)<1?'Same as holding':reg>0?'▼ Behind holding by '+R(reg):'▲ Ahead of holding by '+R(-reg);
+ $('#rw').textContent='What happened: the market fell '+fall.toFixed(0)+'% from its peak'+(P[P.length-1]>=P[maxDD(P).peakTick]?', then recovered.':', and had not recovered by the end.')+(v==='Panic Seller'?' Your sale locked the loss in.':'')+(S.daily?' Daily crash '+S.day+'.':'')+($('#calm').checked?' Played in Calm Mode (half speed).':'')+' Stylised game prices, not real data.';
+ if(S.kid){const a=KA[v];T[0]=a[0];T[1]=a[1];$('#rv').textContent=a[0];$('#rhd').textContent=a[1];$('#rb').textContent='';$('#rw').textContent='The storm made the tree shrink '+fall.toFixed(0)+'%, then it grew back.'}$('#dc').textContent=S.kid?'A game about staying calm.':'Educational game with fake money. Not financial advice.';$('#lv2').textContent=v+'. '+T[0]+' '+T[1];
+ $('#cw').style.transform='';$('#P').style.boxShadow='';show('R');
+ plot($('#rcv'),[ss.values,P.map(p=>1e5*p/P[0])],[reg>0?'dn':'up','mu'],1e5);
+ if(held>best){best=held;try{localStorage.setItem('dh_best',String(best))}catch(e){}upBest()}
+ CARD={t:S.kid?T[0]:v,sub:S.kid?'':(reg>0?'Behind holding by ':'Ahead of holding by ')+R(Math.abs(reg)),held:held,a:ss.values,b:P.map(p=>1e5*p/P[0]),behind:reg>0};SH='I played Diamond Hands: '+v+'. Held '+held.toFixed(1)+'s of 45s, '+(reg>0?'behind':'ahead of')+' holding by '+R(Math.abs(reg))+'. Educational game, fake money. What would you do?'}
+/* ===== Banner + Mode 2: Breaking News ===== */
+let bt2;
+function chime(soft){if(!AC)return;const n=AC.currentTime;[660,880].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=n+i*.12;o.frequency.value=soft?f/2:f;g.gain.setValueAtTime(soft?.08:.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.3)})}
+function banner(h,soft){const b=$('#nb');b.textContent=h;b.hidden=false;clearTimeout(bt2);bt2=setTimeout(()=>b.hidden=true,3000);chime(soft)}
+const N2=3000,F=N2/900;
+const AS=[{id:'FUND',n:'Market Fund',b:1,s:.004,sk:[[0,100],[300,108],[500,95],[700,110],[900,125]]},{id:'SHOP',n:'Corner Shop Co.',b:.6,s:.003,sk:[[0,100],[900,128]]},{id:'SKY',n:'SkyHop Airlines',b:1.4,s:.008,sk:[[0,100],[300,112],[600,90],[900,105]]},{id:'GOLD',n:'Golden Reserve',b:-.3,s:.004,sk:[[0,100],[900,112]]},{id:'MOON',n:'MoonCoin',b:2,s:.015,sk:[[0,100],[400,320],[900,360]]}];
+/* [tick, type f/r/n/x, headline, shocks % (Fund,Shop,Sky,Gold,Moon), half-life (0 = permanent), 'd' = rumour later denied] */
+const EV2=[[60,'f','Petrol price jumps',[-1,-1,-6,.5,-1],50],[130,'r','Rumour: MoonCoin to be listed on a huge exchange',[0,0,0,0,10],0,'d'],[190,'x','Rumour denied: no listing for MoonCoin'],[240,'f','Central bank raises interest rates',[-2,-.5,-3.5,-1,-6],40],[300,'n','Celebrity posts about investing',[0,0,0,0,6],10],[360,'f','Global recession scare',[-4,-1,-6,3,-8],80],[430,'f','Corner Shop reports strong earnings',[.5,4,0,0,0],0],[500,'n','Crypto fever: everyone is talking about it',[0,0,0,0,12],15],[560,'r','Rumour: insider says rates will rise',[-1.5,-.3,-2.5,-.5,-4],0],[620,'x','Confirmed: central bank raises rates again'],[680,'f','Airline workers go on strike',[-.3,0,-5,0,0],30],[760,'f','MoonCoin exchange collapses',[-1,0,-.5,1,-80],0],[840,'f','Election result settles, relief',[2.5,.5,2,-1,2],60]];
+const val=(g,t)=>g.cash+AS.reduce((s,a)=>s+g.u[a.id]*g.px[a.id][t],0);
+function genMkt(seed){const r=mulberry32(seed),m=ou(r,N2,.006,.1),o={};for(const a of AS){const fl=a.id==='MOON'||r()>.3?1:-.6,sk=jit(a.sk.map(([t,p])=>[Math.round(t*F),p]),r,.15,.45).map(([t,p])=>[t,100+(p-100)*fl]),w=ou(r,N2,a.s,.1);o[a.id]=[];for(let t=0;t<=N2;t++)o[a.id].push(skAt(sk,t)*Math.exp(a.b*m[t]+w[t]))}return o}
+function buildN(seed){const r=mulberry32(seed^0x7f4a7c15),ev=EV2.map(e=>[Math.max(10,e[0]+Math.round((r()*2-1)*15)),...e.slice(1)]),X=genMkt(seed),px={};
+ AS.forEach((a,i)=>{px[a.id]=X[a.id].map((p,t)=>Math.round(p*ev.reduce((f,e,k)=>{if(!e[3]||t<e[0]||(e[5]==='d'&&t>=ev[k+1][0]))return f;return f*(1+e[3][i]/100*(e[4]?Math.pow(.5,(t-e[0])/e[4]):1))},1)*100)/100)});return{px,ev}}
+const FU={M:['Rumour denied: no listing for MoonCoin','Confirmed: MoonCoin will be listed'],I:['Rumour denied: no rate rise planned','Confirmed: central bank raises rates again']};
+function buildN2(seed){const r=mulberry32(seed^0x7f4a7c15),X=genMkt(seed),px={},B=EV2.filter(e=>e[1]!=='x'),T=B.map(e=>e[0]),ev=[],sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ sh(B).forEach((e,i)=>{const n=[Math.max(60,Math.round(T[i]*F+(r()*2-1)*10*F)),...e.slice(1)];if(n[4])n[4]=Math.round(n[4]*F);if(n[3])n[3]=n[3].map(x=>Math.abs(x)>50?x:x*(.6+r()*.8));
+  if(n[1]==='r'){const d=r()<.5,f=Math.min(N2-5,n[0]+Math.round((40+Math.floor(r()*30))*F));n[5]=d?f:0;ev.push([f,'x',FU[n[2].includes('MoonCoin')?'M':'I'][d?0:1]])}ev.push(n)});
+ ev.sort((a,b)=>a[0]-b[0]);
+ AS.forEach((a,i)=>{px[a.id]=X[a.id].map((p,t)=>Math.round(p*ev.reduce((f,e)=>(!e[3]||t<e[0]||(e[5]&&t>=e[5]))?f:f*(1+e[3][i]/100*(e[4]?Math.pow(.5,(t-e[0])/e[4]):1)),1)*100)/100)});return{px,ev}}
+function newN(pre){K=false;MODE='n';if(!AC&&$('#snd').checked)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ const seed=(Math.random()*4294967296)>>>0,{px,ev}=buildN2(seed),u={};
+ AS.forEach(a=>u[a.id]=0);
+ G={sel:'FUND',px,ev,ei:0,t:0,cash:1e6,u,tr:[],last:0,inv:[],hhi:[],vals:[],pre,ms:null,st:'play',acc:0,lt:performance.now(),feed:[]};
+ $('#rows').innerHTML=AS.map(a=>'<div class="as"><div><b>'+a.n+'</b><br><span class="m" id="i-'+a.id+'"></span></div><span><button class="g" data-i="'+a.id+'" data-d="1">Buy</button> <button class="g" data-i="'+a.id+'" data-d="-1">Sell</button></span></div>').join('')+'<div class="as"><b>Cash</b><b id="cs"></b></div>';
+ $('#feed').innerHTML='';$('#no').hidden=true;$('#amt').value='100 000';show('N');stepN();requestAnimationFrame(frameN)}
+const amtN=()=>parseInt(($('#amt').value||'').replace(/\D/g,''),10)||0;
+function tradeN(id,dir){const g=G,t=g.t,p=g.px[id][t];
+ if(dir>0){const x=Math.min(g.cash,amtN());if(x<1)return;g.cash-=x;g.u[id]+=x/p}else{const x=g.u[id]*p;if(x<1)return;g.cash+=x;g.u[id]=0}
+ g.tr.push([t,id,dir]);g.last=t;uiN()}
+function stepN(){const g=G,t=g.t,v=val(g,t);let sq=(g.cash/v)**2;AS.forEach(a=>{const w=g.u[a.id]*g.px[a.id][t]/v;sq+=w*w});g.vals.push(v);g.hhi.push(sq);g.inv.push(1-g.cash/v);
+ while(g.ei<g.ev.length&&g.ev[g.ei][0]<=t){const e=g.ev[g.ei++];banner(e[2],e[1]==='n');g.feed.unshift(Math.round(t/10)+'s: '+e[2]);$('#feed').innerHTML=g.feed.slice(0,5).map(x=>'<li>'+x+'</li>').join('');if(e[2].includes('collapses'))g.ms=g.u.MOON*g.px.MOON[t-1]/val(g,t-1)}
+ uiN()}
+function uiN(){const g=G,t=g.t,v=val(g,t),c=(v/1e6-1)*100,e=$('#nc');$('#nv').textContent=R(v);e.textContent=(c>=0?'▲ up ':'▼ down ')+Math.abs(c).toFixed(1)+'%';e.className=c>=0?'u':'d';
+ $('#ns').textContent='Calm streak '+Math.round((t-g.last)/10)+'s · '+Math.floor(Math.ceil((N2-t)/10)/60)+':'+String(Math.ceil((N2-t)/10)%60).padStart(2,'0')+' left';
+ AS.forEach(a=>{const p=g.px[a.id][t],ch=(p/g.px[a.id][0]-1)*100;$('#i-'+a.id).innerHTML=p.toFixed(1)+' · <span class="'+(ch>=0?'u':'d')+'">'+(ch>=0?'▲ up ':'▼ down ')+Math.abs(ch).toFixed(0)+'%</span> · hold '+R(g.u[a.id]*p)});$('#cs').textContent=R(g.cash);document.querySelectorAll('#rows .as').forEach((d,i)=>d.classList.toggle('sel',i<5&&AS[i].id===g.sel));const nm=AS.find(a=>a.id===g.sel).n,bx=Math.min(g.cash,amtN()),hs=g.u[g.sel]*g.px[g.sel][t];$('#nsel').textContent='Selected: '+nm+'. Buy puts '+R(bx)+' of your cash in. Sell cashes out all '+R(hs)+'.';$('#nbuy').disabled=bx<1;$('#nsell').disabled=hs<1}
+function frameN(now){const g=G;if(!g||g.st!=='play'||MODE!=='n')return;g.acc+=Math.min(now-g.lt,250);g.lt=now;const ms=$('#calm').checked?200:100;
+ while(g.acc>=ms&&g.t<N2){g.acc-=ms;g.t++;stepN()}
+ if(g.t>=N2)return finishN();requestAnimationFrame(frameN)}
+function finishN(){const g=G;g.st='done';const X=g.px.FUND,bh=1e6*X[N2]/X[0],fin=g.vals[N2],reg=bh-fin,dd=-maxDD(g.vals).depth*100,fz=fearZone(X,CFG.fear),ft=g.vals.map((_,t)=>t).filter(t=>fz[t]),
+ nerve=ft.length?100*ft.reduce((s,t)=>s+g.inv[t],0)/ft.length:null,rn=g.ev.filter(e=>e[1]==='r'||e[1]==='n'),re=rn.filter(e=>g.tr.some(x=>x[0]>=e[0]&&x[0]<=e[0]+Math.round(20*F))).length,
+ disc=100*(1-re/rn.length),avg=g.hhi.reduce((s,x)=>s+x,0)/g.hhi.length,div=100*(1-(avg-1/6)/(1-1/6)),pat=100*Math.max(0,1-g.tr.length*50/N2),
+ st=s=>'★'.repeat(Math.round(s/20))+'☆'.repeat(5-Math.round(s/20))+' ('+Math.round(s)+')',safe=g.ms===null||g.ms<=.2;
+ show('R');$('#rv').textContent='Report card';$('#rhd').textContent='Final value '+R(fin);
+ $('#rb').textContent=['Nerve '+(nerve===null?'n/a':st(nerve)),'Discipline '+st(disc),'Diversification '+st(div),'Patience '+st(pat)].join('\n');
+ $('#ry').textContent=R(fin);$('#rho').textContent=R(bh);
+ $('#rd').textContent=Math.abs(reg)<1?'Same as the Market Fund hold':reg>0?'▼ Behind the Market Fund hold by '+R(reg):'▲ Ahead of the Market Fund hold by '+R(-reg);
+ $('#rw').textContent='Worst drop '+dd.toFixed(0)+'%. Permanent loss avoided: '+(safe?'yes':'no')+'. Holding means all in the Market Fund with no trades. Event effects are stylised for the game, not predictions. Real markets are messier.';
+ $('#dc').textContent='Educational game with fake money. Not financial advice.';$('#lv2').textContent='Report card. Final value '+R(fin)+'.';
+ plot($('#rcv'),[g.vals,X.map(p=>1e6*p/X[0])],[reg>0?'dn':'up','mu'],1e6);
+ CARD={t:'Report card',sub:(reg>0?'Behind the Market Fund hold by ':'Ahead of the Market Fund hold by ')+R(Math.abs(reg)),held:null,a:g.vals,b:X.map(p=>1e6*p/X[0]),behind:reg>0};SH='I played Diamond Hands: Breaking News. Final '+R(fin)+' vs '+R(bh)+' for just holding the Market Fund. Educational game, fake money. Which headlines would you trade?'}
+/* ===== Wiring ===== */
+const hz=$('#hz');
+hz.addEventListener('pointerdown',e=>{e.preventDefault();if(!S||S.pid!==null)return;S.pid=e.pointerId;try{hz.setPointerCapture(e.pointerId)}catch(x){}press()});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>hz.addEventListener(t,e=>{if(!S||e.pointerId!==S.pid)return;S.pid=null;release()}));
+hz.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&S&&!$('#P').hidden&&!e.repeat){e.preventDefault();press()}});
+document.addEventListener('keyup',e=>{if(e.code==='Space'&&S&&!$('#P').hidden){e.preventDefault();release()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('#go').onclick=()=>newGame(false);$('#dl').onclick=()=>newGame(true);$('#kd').onclick=()=>newGame(false,true);
+$('#nw').onclick=()=>{$('#no').hidden=false;show('N')};$('#p1').onclick=()=>newN('fund');
+$('#ag').onclick=()=>MODE==='n'?newN(G.pre):newGame(S.daily,S.kid);$('#mn').onclick=()=>{S=null;if(G)G.st='x';show('T')};
+$('#rows').onclick=e=>{const r=e.target.closest('.as'),b=r&&r.querySelector('button');if(b&&G){G.sel=b.dataset.i;uiN()}};$('#nbuy').onclick=()=>{if(G&&G.st==='play')tradeN(G.sel,1)};$('#nsell').onclick=()=>{if(G&&G.st==='play')tradeN(G.sel,-1)};
+$('#by').onclick=()=>{if(!S)return;if(S.state==='ready')return begin();if(S.state==='playing'){S.want=true;rec();ui()}};
+$('#sl').onclick=()=>{if(S&&S.state==='playing'){S.want=false;rec();ui()}};
+$('#pz').onclick=pause;$('#ob').onclick=resume;
+/* ===== Share: Web Share, then visible text box + Copy, plus a canvas card ===== */
+function mkCard(){const W=1080,cv=document.createElement('canvas');cv.width=W;cv.height=W;const c=cv.getContext('2d'),C=CARD,ink='#1B2B28',up='#1B7A4E',dn='#B3362F',mu='#52645F',se='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif',ss='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+ c.fillStyle='#EEF2F0';c.fillRect(0,0,W,W);c.fillStyle=C.behind?'rgba(179,54,47,.10)':'rgba(27,122,78,.10)';c.fillRect(0,0,W,W);
+ c.fillStyle=mu;c.font='36px '+ss;c.fillText('Diamond Hands',80,100);
+ let z=140;c.font='700 '+z+'px '+se;while(c.measureText(C.t).width>920&&z>60){z-=4;c.font='700 '+z+'px '+se}
+ c.fillStyle=ink;c.fillText(C.t,80,270);c.font='40px '+ss;let y=350;
+ if(C.held!=null){c.fillText('Held '+C.held.toFixed(1)+' of 45 seconds',80,y);y+=64}
+ if(C.sub){c.fillStyle=C.behind?dn:up;c.fillText((C.behind?'▼ ':'▲ ')+C.sub,80,y)}
+ const all=[...C.a,...C.b];let lo=Math.min(...all),hi=Math.max(...all);const pd=(hi-lo)*.1||1;lo-=pd;hi+=pd;
+ const dr=(q,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w;c.lineJoin=c.lineCap='round';c.setLineDash(dash);c.beginPath();q.forEach((v,i)=>{const x=80+i/(q.length-1)*920,yy=900-(v-lo)/(hi-lo)*380;i?c.lineTo(x,yy):c.moveTo(x,yy)});c.stroke();c.setLineDash([])};
+ dr(C.b,mu,4,[2,12]);dr(C.a,C.behind?dn:up,8,[]);
+ c.fillStyle=mu;c.font='30px '+ss;c.fillText('Dotted line: just holding',80,950);c.font='28px '+ss;c.fillText('Educational game with fake money. Not financial advice.',80,1020);return cv}
+let SU='',CV=null;
+const SITE_URL='';/* After hosting, put your link here, e.g. 'https://yourname.github.io/diamond-hands/' */
+const pageUrl=()=>{if(/^https?:\/\//.test(SITE_URL))return SITE_URL;const u=location.href.split('#')[0];return/^https:\/\//.test(u)?u:''},msgT=()=>$('#st').value.trim();
+function lnk(){const w=encodeURIComponent(msgT());$('#wa').href='https://wa.me/?text='+w;$('#li').href='https://www.linkedin.com/feed/?shareActive=true&text='+w;$('#xx').href='https://x.com/intent/post?text='+w}
+function openShare(cv){CV=cv;SU=cv?cv.toDataURL('image/png'):'';$('#st').value=(SH+' '+pageUrl()).trim();$('#sm').textContent='';$('#si').src=SU;$('#si').hidden=!cv;$('#sd').hidden=!cv;$('#nat').hidden=!navigator.share;
+ ['#wa','#li','#xx'].forEach(i=>$(i).hidden=K);lnk();$('#shp').hidden=false;$('#shp').scrollTop=0}
+$('#sh').onclick=()=>{let cv=null;try{cv=CARD?mkCard():null}catch(e){}openShare(cv)};
+$('#st').oninput=lnk;
+$('#soc').onclick=e=>{const a=e.target.closest('a');if(a)$('#sm').textContent=a.id==='li'?'If LinkedIn opens with an empty post, tap Copy text and paste it in. To add the picture, tap Save picture first.':'To add your result picture, tap Save picture first, then attach it.'};
+$('#nat').onclick=async()=>{let file=null;try{const bl=CV&&await new Promise(r=>CV.toBlob(r,'image/png'));if(bl)file=new File([bl],'diamond-hands.png',{type:'image/png'})}catch(e){}
+ const d={text:msgT()};if(file&&navigator.canShare&&navigator.canShare({files:[file]}))d.files=[file];
+ try{await navigator.share(d)}catch(e){if(!e||e.name!=='AbortError')$('#sm').textContent='Sharing from here is blocked. Use the buttons above or Copy text.'}};
+$('#cp').onclick=async()=>{const t=$('#st');let ok=false;t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch(e){}
+ if(!ok&&navigator.clipboard)try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}
+ if(!ok){t.select();t.setSelectionRange(0,t.value.length)}
+ $('#sm').textContent=ok?'Copied. Paste it into a message.':'Could not copy automatically. The text is selected: press and hold it, then choose Copy.'};
+$('#sd').onclick=async()=>{let ok=false;try{const bl=CV&&await new Promise(r=>CV.toBlob(r,'image/png'));if(bl){const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='diamond-hands.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);ok=true}}catch(e){}
+ if(!ok){try{const a=document.createElement('a');a.href=SU;a.download='diamond-hands.png';document.body.append(a);a.click();a.remove()}catch(e){}}
+ $('#sm').textContent='Picture saved to your downloads. If you cannot find it, press and hold the picture below and choose Save to Photos.';$('#si').scrollIntoView({block:'nearest'})};
+$('#sx').onclick=()=>{$('#shp').hidden=true};
+$('#rm').onchange=e=>document.body.classList.toggle('rm',e.target.checked);
+const fmtA=n=>R(n).slice(1);
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b||!G)return;$('#amt').value=fmtA(b.dataset.a==='all'?Math.floor(G.cash):+b.dataset.a);uiN()};
+$('#amt').oninput=()=>{if(G&&MODE==='n')uiN()};$('#amt').onblur=()=>{$('#amt').value=fmtA(amtN())};
+</script></body></html>
