@@ -21,6 +21,7 @@ h1+.k{font:italic 1.2rem/1.3 var(--serif);margin:0 0 6px}
 ol{margin:0;padding-left:1.3em}li{margin:.35em 0}
 .k{font-weight:700;margin:0}.m{color:var(--mu);font-size:.82rem;line-height:1.4;margin:0}
 .b{padding:15px;border:2px solid transparent;border-radius:16px;background:var(--tx);color:var(--bg);font:700 1rem system-ui}
+.b small{display:block;font:400 .78rem/1.3 system-ui;opacity:.85;margin-top:3px}
 .g{background:transparent;color:var(--tx);border-color:var(--ln)}
 .b:disabled{opacity:.38}.b:active:not(:disabled){transform:translateY(1px)}
 button:focus-visible,#hz:focus-visible,#st:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
@@ -64,10 +65,10 @@ a.b{display:block;box-sizing:border-box;text-align:center;text-decoration:none}
 <h1>Diamond Hands</h1>
 <p class="k">The hardest part of investing is your thumb.</p>
 <ol><li>You have R100 000 of fake money. Tap Buy to invest.</li><li>Tap Sell to get out. Tap Buy to get back in.</li><li>Your family will have opinions. Every crash is different. Good luck.</li></ol>
-<button id="go" class="b">Play the crash</button>
-<button id="dl" class="b g">Daily crash (same for everyone today)</button>
-<button id="nw" class="b g">Breaking News (5 minutes)</button>
-<button id="kd" class="b g">Kid Mode: Plant the Acorns</button>
+<button id="go" class="b">Freefall<small>45 seconds. One crash. Hold your nerve.</small></button>
+<button id="dl" class="b g">Daily Drop<small>Same crash for everyone today</small></button>
+<button id="nw" class="b g">Rumour Mill<small>5 minutes. Headlines, hype and fake news</small></button>
+<button id="kd" class="b g">Acorn Quest<small>The kids’ version. Stay calm in the storm</small></button>
 <label><input type="checkbox" id="rm"> Reduce motion</label>
 <label><input type="checkbox" id="calm"> Calm Mode (half speed)</label>
 <label><input type="checkbox" id="snd" checked> Sound</label>
@@ -103,7 +104,7 @@ a.b{display:block;box-sizing:border-box;text-align:center;text-decoration:none}
 
 <p class="k">Newsfeed</p><ul id="feed" style="margin:0;padding-left:18px;font-size:.85rem"></ul>
 <div id="act"><p id="nsel" class="m"></p><div id="amw"><label for="amt">Buy with R</label><input id="amt" inputmode="numeric" autocomplete="off" value="100 000"></div><div id="chips"><button class="g" data-a="50000">R50 000</button><button class="g" data-a="100000">R100 000</button><button class="g" data-a="250000">R250 000</button><button class="g" data-a="all">All cash</button></div><div class="r"><button id="nbuy" class="b">Buy</button><button id="nsell" class="b g">Sell</button></div></div>
-<div id="no"><p>Breaking News: 5 minutes, five made-up investments and R1 000 000 in cash. Tap a row to pick an investment, set how much to buy with, then tap Buy. Sell cashes out that whole investment in one tap. Some headlines are rumours or noise.</p><button id="p1" class="b">Start</button></div>
+<div id="no"><p>Rumour Mill: 5 minutes, five made-up investments and R1 000 000 in cash. Tap a row to pick an investment, set how much to buy with, then tap Buy. Sell cashes out that whole investment in one tap. Some headlines are rumours or noise.</p><button id="p1" class="b">Start</button></div>
 </section><div id="nb" role="status" aria-live="polite" hidden></div></main>
 <script>
 'use strict';
@@ -135,11 +136,14 @@ function verdict(P,s){const V0=s.values[0],reg=bhFinal(P,V0)-s.final,fz=fearZone
  if(sf&&reg>=CFG.pan*V0)return'Panic Seller';if(bf&&reg<=-CFG.dip*V0)return'Dip Hunter';if(bg&&reg>=CFG.chs*V0)return'Chaser';if(s.log.some(a=>a.type==='sell')&&reg<=-CFG.dip*V0)return'Smart Exit';return'Wobbler'}
 /* ===== Content (data) ===== */
 const M={
-up:["Uncle Sipho|Told you. My portfolio is flying. Lunch is on me!","Cousin Thabo|Put my whole December bonus in. Easy money.","Aunty Lerato|Is it too late to jump in?","Pieter|It’s not luck, it’s skill. Just saying.","Zee|can I invest my pocket money??","Gogo|I keep my savings in the tin. Is that silly?"],
-wobble:["Aunty Lerato|Why is everything red today?","Cousin Thabo|Small dip. Buy more!","Uncle Sipho|Hmm. Maybe I should sell a little...","Pieter|Markets go up and down. Relax.","Zee|my screen is all red did I break it","Gogo|Tea is ready. Come and sit."],
-panic:["Uncle Sipho|SELL EVERYTHING NOW!!!","Aunty Lerato|Someone call the bank!","Cousin Thabo|I’m out. Never investing again.","Gogo|Is my pension gone??","Pieter|(typing...)","Zee|why is everyone shouting","Uncle Sipho|I sold. Sleeping like a baby. (not sleeping)","Cousin Thabo|Should I sell my car to cover this?","Aunty Lerato|Forwarded: DOOMSDAY COMING, WITHDRAW CASH NOW"],
-bottom:["Gogo|The tin is still full. Tea?","Cousin Thabo|Is this the bottom or the start of the bottom?","Pieter|I bought a little. My hands are shaking.","Zee|uncle why did you sell","Aunty Lerato|Wait. Is it going up??"],
-recovery:["Uncle Sipho|I always knew it would come back.","Aunty Lerato|It’s rising again? I sold last week!","Cousin Thabo|Buying back in. Higher price, same me.","Pieter|Time in the market, people.","Zee|isn’t that what Gogo said","Gogo|I did nothing. It worked."]};
+up:["{u}|Told you. My portfolio is flying. Lunch is on me!","{c}|Put my whole December bonus in. Easy money.","{a}|Is it too late to jump in?","{p}|It’s not luck, it’s skill. Just saying.","{z}|can I invest my pocket money??","{g}|I keep my savings in the tin. Is that silly?"],
+wobble:["{a}|Why is everything red today?","{c}|Small dip. Buy more!","{u}|Hmm. Maybe I should sell a little...","{p}|Markets go up and down. Relax.","{z}|my screen is all red did I break it","{g}|Tea is ready. Come and sit."],
+panic:["{u}|SELL EVERYTHING NOW!!!","{a}|Someone call the bank!","{c}|I’m out. Never investing again.","{g}|Is my pension gone??","{p}|(typing...)","{z}|why is everyone shouting","{u}|I sold. Sleeping like a baby. (not sleeping)","{c}|Should I sell my car to cover this?","{a}|Forwarded: DOOMSDAY COMING, WITHDRAW CASH NOW"],
+bottom:["{g}|The tin is still full. Tea?","{c}|Is this the bottom or the start of the bottom?","{p}|I bought a little. My hands are shaking.","{z}|uncle why did you sell","{a}|Wait. Is it going up??"],
+recovery:["{u}|I always knew it would come back.","{a}|It’s rising again? I sold last week!","{c}|Buying back in. Higher price, same me.","{p}|Time in the market, people.","{z}|isn’t that what {g} said","{g}|I did nothing. It worked."]};
+/* Generic chat roles: no personal names, so the group chat feels familiar to anyone */
+const CAST={u:"Uncle",a:"Aunty",c:"Cousin",p:"That Friend",z:"Little Cousin",g:"Gran"};
+const tk=t=>t.replace(/\{(\w)\}/g,(_,k)=>CAST[k]||'');
 const PH=[[30,'calm'],[120,'euphoria'],[200,'wobble'],[260,'panic'],[330,'bottom'],[451,'recovery']];
 let PHS=[];const phase=t=>PHS[t]||'calm';
 const SKS=[[[0,100],[120,118],[200,82],[260,66],[330,92],[450,112]],[[0,100],[100,120],[170,78],[230,92],[300,60],[380,80],[450,98]],[[0,100],[150,125],[230,70],[300,64],[450,72]],[[0,100],[200,130],[330,160],[450,185]],[[0,100],[80,112],[130,88],[170,98],[260,125],[450,140]],[[0,100],[150,96],[300,80],[450,62]],[[0,100],[250,150],[300,70],[380,90],[450,105]]];
@@ -156,7 +160,7 @@ const HK={euphoria:['Sunny day! The tree grows.'],wobble:['Strong wind is coming
 function evs(seed,kid){const r=mulberry32(seed^0x51ed270b),H=kid?HK:HL,o=[];let last='',lt=-99;for(let t=0;t<PHS.length;t++){const p=PHS[t];if(p!==last){if(p!=='calm'&&t-lt>=25){const a=H[p];o.push([t,a[Math.floor(r()*a.length)],p==='euphoria'||p==='recovery'||p==='bottom'?'up':'dn']);lt=t}last=p}}return o}
 function plan(seed,kid){const B=kid?MK:M,r=mulberry32(seed^0x9e3779b9),used=new Set(),out=[];let t=8;
  while(t<450){const p=phase(t),k=(p==='calm'||p==='euphoria')?'up':p,c=B[k].filter(x=>!used.has(x));
-  const[lo,hi]=p==='panic'?[3,6]:k==='up'?[8,15]:[6,12];
+  const[lo,hi]=p==='panic'?[6,12]:k==='up'?[16,30]:[12,24];
   if(c.length){const m=c[Math.floor(r()*c.length)];used.add(m);out.push([t,m])}
   t+=lo+Math.floor(r()*(hi-lo+1))}return out}
 /* ===== UI layer ===== */
@@ -182,7 +186,7 @@ function begin(){if(!AC&&$('#snd').checked)try{AC=new(window.AudioContext||windo
  S.state='playing';S.inv=S.want=true;S.last=performance.now();step();requestAnimationFrame(frame)}
 function press(){if(!S)return;if(S.state==='ready')return begin();if(S.state!=='playing')return;S.want=true;rec();ui()}
 function release(){}
-function say(m){const[a,b]=m.split('|'),d=document.createElement('div'),s=document.createElement('b');s.textContent=a;s.className='n'+[...a].reduce((x,ch)=>x+ch.charCodeAt(0),0)%6;d.append(s,b);const c=$('#chat');c.append(d);while(c.children.length>4)c.firstChild.remove();
+function say(m){const[a,b]=tk(m).split('|'),d=document.createElement('div'),s=document.createElement('b');s.textContent=a;const ri=Object.values(CAST).indexOf(a);s.className='n'+(ri>=0?ri:[...a].reduce((x,ch)=>x+ch.charCodeAt(0),0)%6);d.append(s,b);const c=$('#chat');c.append(d);while(c.children.length>4)c.firstChild.remove();
  if(S.ph==='panic'&&!RM()&&navigator.vibrate)try{navigator.vibrate(30)}catch(e){}}
 function step(){const t=S.tick,p=S.prices[t],pr=S.prices.slice(0,t+1);rec();
  S.sess=runSession(pr,S.acts,1e5);S.peak=Math.max(S.peak,p);S.dd=1-p/S.peak;
@@ -269,7 +273,7 @@ function finishN(){const g=G;g.st='done';const X=g.px.FUND,bh=1e6*X[N2]/X[0],fin
  $('#rw').textContent='Worst drop '+dd.toFixed(0)+'%. Permanent loss avoided: '+(safe?'yes':'no')+'. Holding means all in the Market Fund with no trades. Event effects are stylised for the game, not predictions. Real markets are messier.';
  $('#dc').textContent='Educational game with fake money. Not financial advice.';$('#lv2').textContent='Report card. Final value '+R(fin)+'.';
  plot($('#rcv'),[g.vals,X.map(p=>1e6*p/X[0])],[reg>0?'dn':'up','mu'],1e6);
- CARD={t:'Report card',sub:(reg>0?'Behind the Market Fund hold by ':'Ahead of the Market Fund hold by ')+R(Math.abs(reg)),held:null,a:g.vals,b:X.map(p=>1e6*p/X[0]),behind:reg>0};SH='I played Diamond Hands: Breaking News. Final '+R(fin)+' vs '+R(bh)+' for just holding the Market Fund. Educational game, fake money. Which headlines would you trade?'}
+ CARD={t:'Report card',sub:(reg>0?'Behind the Market Fund hold by ':'Ahead of the Market Fund hold by ')+R(Math.abs(reg)),held:null,a:g.vals,b:X.map(p=>1e6*p/X[0]),behind:reg>0};SH='I played Diamond Hands: Rumour Mill. Final '+R(fin)+' vs '+R(bh)+' for just holding the Market Fund. Educational game, fake money. Which headlines would you trade?'}
 /* ===== Wiring ===== */
 const hz=$('#hz');
 hz.addEventListener('pointerdown',e=>{e.preventDefault();if(!S||S.pid!==null)return;S.pid=e.pointerId;try{hz.setPointerCapture(e.pointerId)}catch(x){}press()});
