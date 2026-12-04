@@ -126,11 +126,28 @@ body.rm #start-btn{animation:none}
 #rc{height:150px;flex:none}
 .sr{position:absolute;left:-9999px}
 .r{display:flex;gap:10px}.r button{flex:1;padding:20px;font-size:1.25rem}
-#by,#nbuy{background:var(--up);color:var(--on)}#sl,#nsell{color:var(--dn);border-color:var(--dn)}
+#by,#nbuy{background:var(--up);color:var(--on)}#sl{color:var(--dn);border-color:var(--dn)}
 #nb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:440px;box-sizing:border-box;background:var(--tx);color:var(--bg);font:700 1rem/1.3 var(--serif);padding:11px 14px;border-radius:10px;z-index:5}
+
+/* Rumour Mill Enhanced Rows & Shorting Controls */
 #rows{display:flex;flex-direction:column;gap:6px}
-.as{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--sf);border-radius:14px;padding:8px 12px;cursor:pointer;min-height:44px}
-.as button{display:none}.as.sel{outline:2px solid var(--tx)}
+.as{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--sf);border-radius:14px;padding:8px 12px;cursor:pointer;min-height:46px;border:1.5px solid transparent;transition:border-color .15s,background .15s}
+.as.sel{border-color:var(--tx)}
+.as-left{display:flex;flex-direction:column;gap:2px;min-width:0}
+.as-title{display:flex;align-items:center;gap:6px}
+.pos-pill{font:700 .66rem/1 "Courier New",Courier,monospace;padding:3px 6px;border-radius:6px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.pos-long{background:color-mix(in srgb,var(--up) 22%,transparent);color:var(--up);border:1px solid color-mix(in srgb,var(--up) 50%,transparent)}
+.pos-short{background:color-mix(in srgb,var(--dn) 22%,transparent);color:var(--dn);border:1px solid color-mix(in srgb,var(--dn) 50%,transparent)}
+@keyframes squeezeFlash{0%,100%{border-color:var(--dn);box-shadow:0 0 0 rgba(255,143,119,0)}50%{border-color:#FF5252;box-shadow:0 0 14px rgba(255,82,82,.45)}}
+.as.sqz{animation:squeezeFlash .75s infinite}
+body.rm .as.sqz{animation:none;border-color:var(--dn)}
+.as-right{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;text-align:right;font-variant-numeric:lining-nums tabular-nums}
+.as-pnl{font:700 .78rem/1.1 system-ui}
+.as-val{font:600 .74rem/1.1 system-ui;color:var(--mu)}
+#n-regime{display:inline-block;font:700 .7rem/1 "Courier New",Courier,monospace;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:var(--sf);color:var(--ac);margin-left:6px;vertical-align:middle}
+.r-tri{display:flex;gap:8px}.r-tri button{flex:1;padding:15px 8px;font-size:1.05rem;border-radius:14px}
+#nshort{background:var(--dn);color:var(--on)}
+#nclose{background:transparent;color:var(--tx);border:2px solid var(--ln)}
 
 /* Mobile-Friendly Share Modal (Photo First) */
 #shp{position:fixed;inset:0;max-width:480px;margin:auto;background:var(--bg);padding:0 18px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;overflow-y:auto;z-index:6;box-sizing:border-box;overscroll-behavior:contain}
@@ -275,7 +292,7 @@ a.b{display:block;box-sizing:border-box;text-align:center;text-decoration:none}
 
     <button id="nw" class="m-card" type="button">
       <span class="m-top"><span class="m-name">Rumour Mill</span><span class="m-meta">5 min</span></span>
-      <span class="m-desc">Headlines, hype, and fake news across five assets.</span>
+      <span class="m-desc">Buy rallies or short crashes as headlines and fake rumours hit.</span>
     </button>
 
     <button id="kd" class="m-card" type="button">
@@ -297,7 +314,7 @@ a.b{display:block;box-sizing:border-box;text-align:center;text-decoration:none}
     <div class="hm-card">
       <h3>How Diamond Hands Works</h3>
       <div class="hm-item"><span class="hm-badge">GOAL</span><span>You start with <b>R100 000</b> in fake cash. Watch the market move and finish with more than someone who bought at second 0 and never traded (<b>"Just Holding"</b>).</span></div>
-      <div class="hm-item"><span class="hm-badge">MOVES</span><span>Tap <b>Buy</b> when you want in and <b>Sell</b> to step back into cash. Markets can range, fake you out, crash, or fly to the moon—read the swings!</span></div>
+      <div class="hm-item"><span class="hm-badge">MOVES</span><span>Tap <b>Buy</b> when you want in and <b>Sell</b> to step back into cash. In <b>Rumour Mill</b>, you can also <b>Short</b> stocks to profit when prices fall!</span></div>
       <div class="hm-item"><span class="hm-badge">NOISE</span><span>The live chat and <b>Greedy / Calm / Fearful</b> mood meter react to price swings—don't let FOMO or panic control your thumb.</span></div>
       <button id="hx" class="b" type="button" style="padding:13px">Got it</button>
     </div>
@@ -383,19 +400,29 @@ a.b{display:block;box-sizing:border-box;text-align:center;text-decoration:none}
 </div>
 <div><div id="nv"></div><div id="nc"></div></div>
 <div id="rows"></div>
-<p class="k">Newsfeed</p><ul id="feed" style="margin:0;padding-left:18px;font-size:.85rem"></ul>
-<div id="act"><p id="nsel" class="m"></p><div id="amw"><label for="amt">Buy with R</label><input id="amt" inputmode="numeric" autocomplete="off" value="100 000"></div><div id="chips"><button class="g" data-a="50000">R50 000</button><button class="g" data-a="100000">R100 000</button><button class="g" data-a="250000">R250 000</button><button class="g" data-a="all">All cash</button></div><div class="r"><button id="nbuy" class="b">Buy</button><button id="nsell" class="b g">Sell</button></div></div>
+<p class="k">Newsfeed <span id="n-regime">CALM MARKET</span></p><ul id="feed" style="margin:0;padding-left:18px;font-size:.85rem"></ul>
+<div id="act">
+  <p id="nsel" class="m"></p>
+  <div id="amw"><label for="amt">Trade R</label><input id="amt" inputmode="numeric" autocomplete="off" value="100 000"></div>
+  <div id="chips"><button class="g" data-a="50000">R50 000</button><button class="g" data-a="100000">R100 000</button><button class="g" data-a="250000">R250 000</button><button class="g" data-a="all">Max</button></div>
+  <div class="r-tri">
+    <button id="nbuy" class="b">Buy ▲</button>
+    <button id="nshort" class="b">Short ▼</button>
+    <button id="nclose" class="b g">Close</button>
+  </div>
+</div>
 <div id="nov" hidden><p id="not"></p><button id="nob" class="b">Resume</button></div>
 
 <!-- Rumour Mill Explanation Card -->
 <div id="no">
   <div class="pov-box">
     <span class="pov-pill">Rumour Mill • 5 Min</span>
-    <h3>Trade the headlines, dodge the hype</h3>
+    <h3>Ride rallies or short the crashes</h3>
     <ul class="pov-list">
-      <li><span class="pov-ico">💼</span><span>You start with <b>R1 000 000 in cash</b> and <b>5 made-up assets</b>—from steady <i>Corner Shop Co.</i> to wild <i>MoonCoin</i>.</span></li>
-      <li><span class="pov-ico">👆</span><span><b>Tap any row</b> to select it, pick how much cash to invest, and tap <b>Buy</b>. <b>Sell</b> cashes out that whole asset in one tap.</span></li>
-      <li><span class="pov-ico">📰</span><span><b>Breaking headlines</b> will move prices—some are real catalysts, while others are fake rumours or noise.</span></li>
+      <li><span class="pov-ico">💼</span><span>You start with <b>R1 000 000 in cash</b> across <b>5 assets</b>—from steady <i>Corner Shop Co.</i> to wild <i>MoonCoin</i>.</span></li>
+      <li><span class="pov-ico">📈</span><span><b>Buy ▲ (Bet Up):</b> Tap any asset and hit <b>Buy</b> to profit when its price rises.</span></li>
+      <li><span class="pov-ico">📉</span><span><b>Short ▼ (Bet Down):</b> Think bad news will tank a stock? Tap <b>Short</b> to profit when its price <i>falls</i>—but watch out, if it spikes instead, you lose! Tap <b>Close</b> anytime to cash out.</span></li>
+      <li><span class="pov-ico">📰</span><span><b>Headlines Move Prices:</b> Real news sparks rallies or crashes, while fake rumours whip prices around and snap back when busted.</span></li>
     </ul>
     <button id="p1" class="b" type="button">Start Rumour Mill ▶</button>
   </div>
@@ -468,25 +495,23 @@ function pickWeighted(r,items){
   return items[items.length-1][0];
 }
 
-/* Builds a dynamic, multi-leg chart with readable swings (4s–13s each):
-   ranges, staircase buys, parabolic 6x moonshots, fakeout traps, heavy sells, V-bounces */
 function genPath(seed){
   const r=mulberry32(seed);
   const arch=pickWeighted(r,[
-    ['moonshot',22],   // Ranges/tiny fakeouts then rockets to the moon!
-    ['shakeout6x',23], // Dumps to scare everyone out, then buys 6x as much!
-    ['rollercoaster',23], // Wild mix: sell 4s, buy 7s, range 5s, sell 5s, moon 8s...
-    ['rugpull',16],    // Pumps hard to lure FOMO, then rugs late!
-    ['crash_rec',16]   // Classic climb -> panic crash -> recovery battle
+    ['moonshot',22],
+    ['shakeout6x',23],
+    ['rollercoaster',23],
+    ['rugpull',16],
+    ['crash_rec',16]
   ]);
 
   const P=[100];
-  let cur=100,t=0,prevType='',legIdx=0;
+  let cur=100,t=0,prevType='';
 
   while(t<TICKS){
     const prog=t/TICKS;
     const rem=TICKS-t;
-    let dur=Math.round((3.8+r()*8.8)*10); // 3.8s to 12.6s per readable chart leg
+    let dur=Math.round((3.8+r()*8.8)*10);
     if(rem<55)dur=rem;
     else if(rem-dur<35)dur=rem;
 
@@ -508,7 +533,6 @@ function genPath(seed){
       else if(prog<.65)weights=[['sell_heavy',45],['sell_drift',30],['fakeout_pump',15],['range',10]];
       else weights=[['v_bounce',35],['buy_steady',35],['range',18],['sell_drift',12]];
     }else{
-      // Pure unpredictable rollercoaster
       weights=[
         ['range',20],['buy_steady',20],['moon',16],
         ['sell_drift',14],['sell_heavy',12],
@@ -516,7 +540,6 @@ function genPath(seed){
       ];
     }
 
-    // Avoid repeating the exact same leg 3 times in a row so patterns keep shifting
     weights=weights.map(([k,w])=>[k,k===prevType?w*.35:w]);
     const type=pickWeighted(r,weights);
     prevType=type;
@@ -527,18 +550,18 @@ function genPath(seed){
     let legRet=0,curve=1;
 
     if(type==='range'){
-      legRet=(r()-.5)*.05; // Roughly flat (-2.5% to +2.5%) with internal oscillation
+      legRet=(r()-.5)*.05;
     }else if(type==='buy_steady'){
-      legRet=.08+r()*.16; // +8% to +24%
+      legRet=.08+r()*.16;
       curve=.85+r()*.3;
     }else if(type==='moon'){
-      legRet=.24+r()*.52; // +24% to +76% explosive impulse!
-      curve=1.35+r()*.55; // Accelerating upward parabola
+      legRet=.24+r()*.52;
+      curve=1.35+r()*.55;
     }else if(type==='sell_drift'){
-      legRet=-(.07+r()*.12); // -7% to -19%
+      legRet=-(.07+r()*.12);
       curve=.9+r()*.25;
     }else if(type==='sell_heavy'){
-      legRet=-(.16+r()*.24); // -16% to -40% flush
+      legRet=-(.16+r()*.24);
       curve=1.15+r()*.4;
     }
 
@@ -549,19 +572,16 @@ function genPath(seed){
       if(type==='range'){
         mult=(1+legRet*u)*(1+Math.sin(u*waveFreq)*waveAmp);
       }else if(type==='fakeout_drop'){
-        // Sharp 45% dip, then snaps back above start!
         const dip=-(.10+r()*.04);
         const snap=.03+r()*.07;
         const shape=u<.45?Math.sin((u/.45)*Math.PI*.5)*dip:dip+(snap-dip)*((u-.45)/.55);
         mult=1+shape;
       }else if(type==='fakeout_pump'){
-        // Quick bull-trap spike, then rolls over below start
         const pop=.11+r()*.05;
         const dump=-(.04+r()*.08);
         const shape=u<.4?Math.sin((u/.4)*Math.PI*.5)*pop:pop+(dump-pop)*((u-.4)/.6);
         mult=1+shape;
       }else if(type==='v_bounce'){
-        // Heavy flush in first 38%, then buys 3x-5x as much!
         const drop=-(.14+r()*.12);
         const rip=.22+r()*.34;
         const shape=u<.38?Math.pow(u/.38,1.2)*drop:drop+(rip-drop)*Math.pow((u-.38)/.62,1.25);
@@ -574,7 +594,6 @@ function genPath(seed){
     }
     cur=P[P.length-1];
     t+=dur;
-    legIdx++;
   }
   return P;
 }
@@ -739,55 +758,431 @@ function finish(){S.state='done';const P=S.prices,ss=runSession(P,S.acts,1e5),bh
  if(held>best){best=held;try{localStorage.setItem('dh_best',String(best))}catch(e){}upBest()}
  CARD={t:S.kid?T[0]:v,sub:S.kid?'':(reg>0?'Behind holding by ':'Ahead of holding by ')+R(Math.abs(reg)),held:held,a:ss.values,b:P.map(p=>1e5*p/P[0]),behind:reg>0};SH='I played Diamond Hands: '+v+'. Held '+held.toFixed(1)+'s of '+SECS+'s, '+(reg>0?'behind':'ahead of')+' holding by '+R(Math.abs(reg))+'. What would you do?'}
 
-/* ===== Banner + Mode 2: Breaking News ===== */
+/* ===== Banner + Mode 2: Rumour Mill (5 Min, Long + Short + Dynamic Regimes & News) ===== */
 let bt2;
 function chime(soft){if(!AC)return;const n=AC.currentTime;[660,880].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=n+i*.12;o.frequency.value=soft?f/2:f;g.gain.setValueAtTime(soft?.08:.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.3)})}
-function banner(h,soft){const b=$('#nb');b.textContent=h;b.hidden=false;clearTimeout(bt2);bt2=setTimeout(()=>b.hidden=true,3000);chime(soft)}
-const N2=3000,F=N2/900;
-const AS=[{id:'FUND',n:'Market Fund',b:1,s:.004,sk:[[0,100],[300,108],[500,95],[700,110],[900,125]]},{id:'SHOP',n:'Corner Shop Co.',b:.6,s:.003,sk:[[0,100],[900,128]]},{id:'SKY',n:'SkyHop Airlines',b:1.4,s:.008,sk:[[0,100],[300,112],[600,90],[900,105]]},{id:'GOLD',n:'Golden Reserve',b:-.3,s:.004,sk:[[0,100],[900,112]]},{id:'MOON',n:'MoonCoin',b:2,s:.015,sk:[[0,100],[400,320],[900,360]]}];
-const EV2=[[60,'f','Petrol price jumps',[-1,-1,-6,.5,-1],50],[130,'r','Rumour: MoonCoin to be listed on a huge exchange',[0,0,0,0,10],0,'d'],[190,'x','Rumour denied: no listing for MoonCoin'],[240,'f','Central bank raises interest rates',[-2,-.5,-3.5,-1,-6],40],[300,'n','Celebrity posts about investing',[0,0,0,0,6],10],[360,'f','Global recession scare',[-4,-1,-6,3,-8],80],[430,'f','Corner Shop reports strong earnings',[.5,4,0,0,0],0],[500,'n','Crypto fever: everyone is talking about it',[0,0,0,0,12],15],[560,'r','Rumour: insider says rates will rise',[-1.5,-.3,-2.5,-.5,-4],0],[620,'x','Confirmed: central bank raises rates again'],[680,'f','Airline workers go on strike',[-.3,0,-5,0,0],30],[760,'f','MoonCoin exchange collapses',[-1,0,-.5,1,-80],0],[840,'f','Election result settles, relief',[2.5,.5,2,-1,2],60]];
-const val=(g,t)=>g.cash+AS.reduce((s,a)=>s+g.u[a.id]*g.px[a.id][t],0);
-function genMkt(seed){const r=mulberry32(seed),m=ou(r,N2,.006,.1),o={};for(const a of AS){const fl=a.id==='MOON'||r()>.3?1:-.6,sk=jit(a.sk.map(([t,p])=>[Math.round(t*F),p]),r,.15,.45).map(([t,p])=>[t,100+(p-100)*fl]),w=ou(r,N2,a.s,.1);o[a.id]=[];for(let t=0;t<=N2;t++)o[a.id].push(skAt(sk,t)*Math.exp(a.b*m[t]+w[t]))}return o}
-const FU={M:['Rumour denied: no listing for MoonCoin','Confirmed: MoonCoin will be listed'],I:['Rumour denied: no rate rise planned','Confirmed: central bank raises rates again']};
-function buildN2(seed){const r=mulberry32(seed^0x7f4a7c15),X=genMkt(seed),px={},B=EV2.filter(e=>e[1]!=='x'),T=B.map(e=>e[0]),ev=[],sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- sh(B).forEach((e,i)=>{const n=[Math.max(60,Math.round(T[i]*F+(r()*2-1)*10*F)),...e.slice(1)];if(n[4])n[4]=Math.round(n[4]*F);if(n[3])n[3]=n[3].map(x=>Math.abs(x)>50?x:x*(.6+r()*.8));
-  if(n[1]==='r'){const d=r()<.5,f=Math.min(N2-5,n[0]+Math.round((40+Math.floor(r()*30))*F));n[5]=d?f:0;ev.push([f,'x',FU[n[2].includes('MoonCoin')?'M':'I'][d?0:1]])}ev.push(n)});
- ev.sort((a,b)=>a[0]-b[0]);
- AS.forEach((a,i)=>{px[a.id]=X[a.id].map((p,t)=>Math.round(p*ev.reduce((f,e)=>(!e[3]||t<e[0]||(e[5]&&t>=e[5]))?f:f*(1+e[3][i]/100*(e[4]?Math.pow(.5,(t-e[0])/e[4]):1)),1)*100)/100)});return{px,ev}}
-function newN(pre){K=false;MODE='n';if(!AC&&$('#snd').checked)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
- const seed=freshSeed(),{px,ev}=buildN2(seed),u={};
- AS.forEach(a=>u[a.id]=0);
- G={sel:'FUND',px,ev,ei:0,t:0,cash:1e6,u,tr:[],last:0,inv:[],hhi:[],vals:[],pre,ms:null,st:'play',acc:0,lt:performance.now(),feed:[]};
- $('#rows').innerHTML=AS.map(a=>'<div class="as"><div><b>'+a.n+'</b><br><span class="m" id="i-'+a.id+'"></span></div><span><button class="g" data-i="'+a.id+'" data-d="1">Buy</button> <button class="g" data-i="'+a.id+'" data-d="-1">Sell</button></span></div>').join('')+'<div class="as"><b>Cash</b><b id="cs"></b></div>';
- $('#feed').innerHTML='';$('#no').hidden=true;$('#nov').hidden=true;$('#amt').value='100 000';show('N');stepN();requestAnimationFrame(frameN)}
+function banner(h,soft){const b=$('#nb');b.textContent=h;b.hidden=false;clearTimeout(bt2);bt2=setTimeout(()=>b.hidden=true,3200);chime(soft)}
+
+const N2=3000; // 3000 ticks @ 100ms = 5 minutes (300s)
+const AS=[
+  {id:'FUND',n:'Market Fund',b:1.0,s:.0038},
+  {id:'SHOP',n:'Corner Shop Co.',b:0.55,s:.0028},
+  {id:'SKY',n:'SkyHop Airlines',b:1.35,s:.0065},
+  {id:'GOLD',n:'Golden Reserve',b:-0.45,s:.0042},
+  {id:'MOON',n:'MoonCoin',b:2.1,s:.0125}
+];
+
+/* News & Rumour Pool:
+   - 'f': Real catalyst (impacts prices with momentum + decay/follow-through)
+   - 'r': Rumour (triggers immediate hype/fear spike, then either CONFIRMS or DENIES & SNAPS BACK!)
+   - 'n': Pure noise / social hype (short-lived whip)
+   impacts: [FUND, SHOP, SKY, GOLD, MOON] in %
+*/
+const NEWS_POOL=[
+  {type:'f',txt:'BREAKING: Fuel prices surge globally!',imp:[-1.8,-0.8,-11.5,2.2,-2.0],hl:420,
+   follow:[{txt:'FOLLOW-UP: Airlines slash profit forecasts on fuel costs',imp:[-1.0,-0.4,-8.5,1.5,-1.0],hl:500}]},
+  {type:'r',txt:'RUMOUR: MoonCoin to list on major global exchange!',imp:[0.5,0,0.4,-0.5,24.0],hl:0,
+   confirm:{txt:'CONFIRMED: MoonCoin listing goes live! Buyers pile in!',imp:[1.0,0,0.5,-0.5,22.0],hl:480},
+   deny:{txt:'FAKE RUMOUR: Exchange denies MoonCoin listing — price snaps back!',imp:[-0.5,0,0,0.3,-26.0],hl:360}},
+  {type:'f',txt:'BREAKING: Central bank hikes interest rates sharply!',imp:[-5.5,-1.8,-6.5,-2.5,-14.0],hl:480},
+  {type:'f',txt:'BREAKING: Surprise rate cut sparks instant market rally!',imp:[7.5,3.2,8.5,1.8,18.0],hl:520},
+  {type:'r',txt:'RUMOUR: Secret takeover bid for Corner Shop Co.!',imp:[0.8,16.5,0.4,-0.3,1.2],hl:0,
+   confirm:{txt:'CONFIRMED: Corner Shop Co. accepts buyout offer!',imp:[1.2,15.0,0.5,0,1.0],hl:600},
+   deny:{txt:'RUMOUR DENIED: No takeover talks for Corner Shop Co.!',imp:[-0.4,-17.5,0,0.2,-0.5],hl:350}},
+  {type:'f',txt:'CRASH ALERT: Global recession scare triggers sell-off!',imp:[-9.5,-3.5,-13.0,7.5,-20.0],hl:460,
+   follow:[{txt:'RECOVERY: Central bank steps in to calm markets!',imp:[8.5,3.0,10.5,-3.8,16.0],hl:520}]},
+  {type:'f',txt:'EARNINGS BEAT: Corner Shop Co. smashes profit targets!',imp:[1.2,11.5,0.8,-0.4,1.5],hl:550},
+  {type:'r',txt:'RUMOUR: SkyHop Airlines facing emergency safety grounding!',imp:[-1.2,-0.3,-18.5,1.4,-2.5],hl:0,
+   confirm:{txt:'CONFIRMED: Regulators ground SkyHop fleet!',imp:[-1.8,-0.5,-16.0,1.8,-3.0],hl:540},
+   deny:{txt:'ALL CLEAR: SkyHop safety rumour debunked — stock rebounds!',imp:[0.8,0.2,21.0,-0.8,1.5],hl:380}},
+  {type:'n',txt:'VIRAL POST: Billionaire tweets a rocket emoji 🚀',imp:[0.4,0.2,0.5,-0.3,14.5],hl:140},
+  {type:'f',txt:'SCANDAL: Major MoonCoin wallet drained in hack!',imp:[-1.5,0,-0.8,2.2,-34.0],hl:560,
+   follow:[{txt:'REBOUND: Stolen MoonCoin funds frozen — relief rally!',imp:[0.8,0,0.4,-0.8,24.0],hl:420}]},
+  {type:'f',txt:'BOOM: Travel demand hits all-time record high!',imp:[2.8,1.5,15.5,-1.2,4.5],hl:520},
+  {type:'n',txt:'SOCIAL FRENZY: Retail traders piling into everything!',imp:[3.5,2.2,4.5,-1.0,11.0],hl:150},
+  {type:'f',txt:'GEOPOLITICAL SHOCK: Investors rush into Golden Reserve!',imp:[-4.5,-1.5,-6.0,12.5,-8.5],hl:460}
+];
+
+/* Multi-phase 5-minute market engine:
+   Generates distinct macro chapters across the 300s (calm, steady climb, gradual slide,
+   sharp crash + V-recovery, short-squeeze rally, choppy range) AND weaves interactive
+   news/rumours that genuinely drive asset moves and reversals. */
+function buildN2(seed){
+  const r=mulberry32(seed^0x7f4a7c15);
+
+  // 1. Build 7 to 9 distinct macro regime chapters over 3000 ticks (5 minutes)
+  const regimes=[];
+  const regTypes=[
+    {id:'CALM',label:'CALM DRIFT',drift:0.00004,vol:0.55},
+    {id:'SLIDE',label:'SLOW BLEED',drift:-0.00018,vol:0.85},
+    {id:'RALLY',label:'SHARP RALLY',drift:0.00042,vol:1.15},
+    {id:'CRASH',label:'MARKET SELL-OFF',drift:-0.00052,vol:1.45},
+    {id:'RECOVER',label:'V-RECOVERY',drift:0.00046,vol:1.25},
+    {id:'CHOP',label:'CHOPPY RANGE',drift:0.00001,vol:1.30}
+  ];
+
+  let curT=0,lastReg='';
+  while(curT<N2){
+    let len=Math.round((28+r()*26)*10); // 28s to 54s per chapter
+    if(N2-curT<240)len=N2-curT;
+    let pool=regTypes.filter(x=>x.id!==lastReg);
+    // Encourage realistic crash -> recovery or slide -> rally sequences
+    if(lastReg==='CRASH')pool=regTypes.filter(x=>x.id==='RECOVER'||x.id==='CHOP');
+    const pick=pool[Math.floor(r()*pool.length)];
+    lastReg=pick.id;
+    regimes.push({start:curT,end:curT+len,id:pick.id,label:pick.label,drift:pick.drift,vol:pick.vol});
+    curT+=len;
+  }
+
+  // 2. Schedule 9 to 11 news & rumour events across the 5 minutes
+  const shuffled=[...NEWS_POOL].sort(()=>r()-.5);
+  const ev=[];
+  let nextT=95+Math.floor(r()*70); // First headline ~10-16s in
+  let idx=0;
+
+  while(nextT<N2-180&&idx<shuffled.length){
+    const item=shuffled[idx++];
+    const scale=0.8+r()*0.45;
+    const imp=item.imp.map(x=>x*scale);
+    const id=ev.length+1;
+    ev.push({t:nextT,type:item.type,txt:item.txt,imp,hl:item.hl,cancelAt:0,id});
+
+    if(item.type==='r'){
+      // Rumour resolves 22s to 38s later: either Confirmed or Denied (snaps back!)
+      const resT=Math.min(N2-40,nextT+Math.round((22+r()*16)*10));
+      const isConfirm=r()<0.48;
+      if(isConfirm){
+        ev.push({t:resT,type:'f',txt:item.confirm.txt,imp:item.confirm.imp.map(x=>x*scale),hl:item.confirm.hl,cancelAt:0,id:ev.length+1});
+      }else{
+        // Cancel initial rumour impulse and apply sharp snap-back!
+        ev[ev.length-1].cancelAt=resT;
+        ev.push({t:resT,type:'x',txt:item.deny.txt,imp:item.deny.imp.map(x=>x*scale),hl:item.deny.hl,cancelAt:0,id:ev.length+1});
+      }
+      nextT=resT+Math.round((16+r()*14)*10);
+    }else if(item.follow&&r()<0.72){
+      const fItem=item.follow[0];
+      const folT=Math.min(N2-40,nextT+Math.round((24+r()*16)*10));
+      ev.push({t:folT,type:'f',txt:fItem.txt,imp:fItem.imp.map(x=>x*scale),hl:fItem.hl,cancelAt:0,id:ev.length+1});
+      nextT=folT+Math.round((18+r()*15)*10);
+    }else{
+      nextT+=Math.round((22+r()*18)*10);
+    }
+  }
+  ev.sort((a,b)=>a.t-b.t);
+
+  // 3. Simulate tick-by-tick prices combining macro regimes, asset beta, idiosyncratic noise, and news impulses
+  const px={};
+  AS.forEach(a=>px[a.id]=[100]);
+
+  let regIdx=0;
+  for(let t=1;t<=N2;t++){
+    while(regIdx<regimes.length-1&&t>=regimes[regIdx].end)regIdx++;
+    const reg=regimes[regIdx];
+    const mktShock=gaussian(r)*0.0022*reg.vol;
+
+    AS.forEach((a,ai)=>{
+      const prev=px[a.id][t-1];
+      // Macro drift + beta exposure + idiosyncratic wiggle
+      const betaDrift=reg.drift*(a.b>=0?Math.max(0.35,a.b):a.b*0.7);
+      const idio=gaussian(r)*a.s*0.55*reg.vol;
+      // Gentle mean-reversion pull if an asset gets too extreme so 5 mins stays playable
+      const extremePull=prev>320?-0.00025:prev<28?0.00035:0;
+      let p=prev*Math.exp(betaDrift+extremePull+a.b*mktShock+idio);
+      px[a.id].push(p);
+    });
+  }
+
+  // Overlay smooth ramped news & rumour impulses so moves feel punchy & readable
+  AS.forEach((a,ai)=>{
+    px[a.id]=px[a.id].map((baseP,t)=>{
+      let mult=1;
+      for(const e of ev){
+        if(!e.imp||t<e.t)continue;
+        if(e.cancelAt&&t>=e.cancelAt)continue;
+        const dt=t-e.t;
+        // Fast 12-tick (1.2s) surge when headline hits so players see the move happen live
+        const ramp=Math.min(1,dt/12);
+        const decay=e.hl?Math.pow(0.5,dt/e.hl):1;
+        mult*=(1+(e.imp[ai]/100)*ramp*decay);
+      }
+      return Math.max(8,Math.round(baseP*mult*100)/100);
+    });
+  });
+
+  return{px,ev,regimes};
+}
+
+/* Portfolio valuation with Long & Short support:
+   - g.u[id]: long units held (>= 0)
+   - g.sh[id]: short units owed (>= 0)
+   - g.shEntry[id]: average entry price of current short position
+   - Net Equity = g.cash + sum(longUnits * price) - sum(shortUnits * price)
+   Note: When opening a short for notional X at price P, g.cash increases by X and g.sh[id] increases by X/P,
+   leaving Net Equity unchanged at entry, then rising as price falls and falling as price rises! */
+function valN(g,t){
+  let eq=g.cash;
+  for(const a of AS){
+    const p=g.px[a.id][t];
+    eq+=g.u[a.id]*p;
+    eq-=g.sh[a.id]*p;
+  }
+  return eq;
+}
+
+function maxShortAllowed(g,t){
+  // Cap total short exposure at 1.2x current net equity so players can't accidentally blow up to -infinity
+  const eq=Math.max(0,valN(g,t));
+  let curShort=0;
+  for(const a of AS)curShort+=g.sh[a.id]*g.px[a.id][t];
+  return Math.max(0,eq*1.2-curShort);
+}
+
+function newN(pre){
+  K=false;MODE='n';
+  if(!AC&&$('#snd').checked)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  const seed=freshSeed(),{px,ev,regimes}=buildN2(seed);
+  const u={},sh={},lEntry={},sEntry={};
+  AS.forEach(a=>{u[a.id]=0;sh[a.id]=0;lEntry[a.id]=0;sEntry[a.id]=0});
+  G={sel:'FUND',px,ev,regimes,ei:0,t:0,cash:1e6,u,sh,lEntry,sEntry,tr:[],last:0,inv:[],hhi:[],vals:[],pre,ms:null,st:'play',acc:0,lt:performance.now(),feed:[],shortProfit:0,squeezed:false};
+  $('#rows').innerHTML=AS.map(a=>
+    '<div class="as" data-i="'+a.id+'">'+
+      '<div class="as-left">'+
+        '<div class="as-title"><b>'+a.n+'</b><span id="badge-'+a.id+'"></span></div>'+
+        '<span class="m" id="i-'+a.id+'"></span>'+
+      '</div>'+
+      '<div class="as-right" id="r-'+a.id+'"></div>'+
+    '</div>'
+  ).join('')+'<div class="as" data-i="CASH"><b>Available Cash</b><b id="cs"></b></div>';
+  $('#feed').innerHTML='';$('#no').hidden=true;$('#nov').hidden=true;$('#amt').value='100 000';
+  show('N');stepN();requestAnimationFrame(frameN);
+}
+
 const amtN=()=>parseInt(($('#amt').value||'').replace(/\D/g,''),10)||0;
-function tradeN(id,dir){const g=G,t=g.t,p=g.px[id][t];
- if(dir>0){const x=Math.min(g.cash,amtN());if(x<1)return;g.cash-=x;g.u[id]+=x/p}else{const x=g.u[id]*p;if(x<1)return;g.cash+=x;g.u[id]=0}
- g.tr.push([t,id,dir]);g.last=t;uiN()}
-function stepN(){const g=G,t=g.t,v=val(g,t);let sq=(g.cash/v)**2;AS.forEach(a=>{const w=g.u[a.id]*g.px[a.id][t]/v;sq+=w*w});g.vals.push(v);g.hhi.push(sq);g.inv.push(1-g.cash/v);
- while(g.ei<g.ev.length&&g.ev[g.ei][0]<=t){const e=g.ev[g.ei++];banner(e[2],e[1]==='n');g.feed.unshift(Math.round(t/10)+'s: '+e[2]);$('#feed').innerHTML=g.feed.slice(0,5).map(x=>'<li>'+x+'</li>').join('');if(e[2].includes('collapses'))g.ms=g.u.MOON*g.px.MOON[t-1]/val(g,t-1)}
- uiN()}
-function uiN(){const g=G,t=g.t,v=val(g,t),c=(v/1e6-1)*100,e=$('#nc');$('#nv').textContent=R(v);e.textContent=(c>=0?'▲ up ':'▼ down ')+Math.abs(c).toFixed(1)+'%';e.className=c>=0?'u':'d';
- $('#ns').textContent='Calm streak '+Math.round((t-g.last)/10)+'s · '+Math.floor(Math.ceil((N2-t)/10)/60)+':'+String(Math.ceil((N2-t)/10)%60).padStart(2,'0')+' left';$('#npz').disabled=g.st!=='play';
- AS.forEach(a=>{const p=g.px[a.id][t],ch=(p/g.px[a.id][0]-1)*100;$('#i-'+a.id).innerHTML=p.toFixed(1)+' · <span class="'+(ch>=0?'u':'d')+'">'+(ch>=0?'▲ up ':'▼ down ')+Math.abs(ch).toFixed(0)+'%</span> · hold '+R(g.u[a.id]*p)});$('#cs').textContent=R(g.cash);document.querySelectorAll('#rows .as').forEach((d,i)=>d.classList.toggle('sel',i<5&&AS[i].id===g.sel));const nm=AS.find(a=>a.id===g.sel).n,bx=Math.min(g.cash,amtN()),hs=g.u[g.sel]*g.px[g.sel][t];$('#nsel').textContent='Selected: '+nm+'. Buy puts '+R(bx)+' of your cash in. Sell cashes out all '+R(hs)+'.';$('#nbuy').disabled=bx<1;$('#nsell').disabled=hs<1}
-function frameN(now){const g=G;if(!g||g.st!=='play'||MODE!=='n')return;g.acc+=Math.min(now-g.lt,250);g.lt=now;const ms=$('#calm').checked?200:100;
- while(g.acc>=ms&&g.t<N2){g.acc-=ms;g.t++;stepN()}
- if(g.t>=N2)return finishN();requestAnimationFrame(frameN)}
+
+/* Simplified, fun 3-button execution:
+   - dir =  1 (BUY ▲): If currently SHORT, covers/closes the short first, then goes LONG with remaining amount!
+   - dir = -1 (SHORT ▼): If currently LONG, sells/closes the long first, then opens a SHORT with remaining amount!
+   - dir =  0 (CLOSE): Closes whichever position (Long or Short) is open on that asset back to cash. */
+function tradeN(id,dir){
+  const g=G,t=g.t,p=g.px[id][t];
+  let budget=amtN();
+  if(budget<1&&dir!==0)return;
+
+  if(dir===0){
+    // Close open position on selected asset
+    if(g.u[id]>0){
+      g.cash+=g.u[id]*p;
+      g.u[id]=0;g.lEntry[id]=0;
+      g.tr.push([t,id,'close_long']);g.last=t;
+      beep([[523,.08,0],[659,.1,0.05]]);
+    }else if(g.sh[id]>0){
+      const pnl=(g.sEntry[id]-p)*g.sh[id];
+      g.shortProfit+=pnl;
+      g.cash-=g.sh[id]*p;
+      g.sh[id]=0;g.sEntry[id]=0;
+      g.tr.push([t,id,'close_short']);g.last=t;
+      beep(pnl>=0?[[523,.08,0],[784,.12,.06]]:[[330,.1,0],[260,.14,.07]]);
+    }
+    uiN();return;
+  }
+
+  if(dir>0){
+    // BUY ▲: Cover any open short first, then buy long with cash
+    if(g.sh[id]>0){
+      const shortVal=g.sh[id]*p;
+      const coverAmt=Math.min(budget,shortVal);
+      const unitsCovered=coverAmt/p;
+      const pnl=(g.sEntry[id]-p)*unitsCovered;
+      g.shortProfit+=pnl;
+      g.cash-=coverAmt;
+      g.sh[id]-=unitsCovered;
+      if(g.sh[id]<1e-6){g.sh[id]=0;g.sEntry[id]=0}
+      budget-=coverAmt;
+      g.tr.push([t,id,'cover']);g.last=t;
+    }
+    if(budget>=1&&g.cash>=1){
+      const spend=Math.min(g.cash,budget);
+      const oldVal=g.u[id]*g.lEntry[id];
+      g.cash-=spend;
+      g.u[id]+=spend/p;
+      g.lEntry[id]=(oldVal+spend)/g.u[id];
+      g.tr.push([t,id,'buy']);g.last=t;
+    }
+    beep([[587,.07,0],[784,.11,.05]]);
+  }else{
+    // SHORT ▼: Sell any open long first, then open short up to maxShortAllowed
+    if(g.u[id]>0){
+      const longVal=g.u[id]*p;
+      const sellAmt=Math.min(budget,longVal);
+      const unitsSold=sellAmt/p;
+      g.cash+=sellAmt;
+      g.u[id]-=unitsSold;
+      if(g.u[id]<1e-6){g.u[id]=0;g.lEntry[id]=0}
+      budget-=sellAmt;
+      g.tr.push([t,id,'sell']);g.last=t;
+    }
+    if(budget>=1){
+      const room=maxShortAllowed(g,t);
+      const shortNotional=Math.min(budget,room);
+      if(shortNotional>=1){
+        const oldNotional=g.sh[id]*g.sEntry[id];
+        g.cash+=shortNotional;
+        g.sh[id]+=shortNotional/p;
+        g.sEntry[id]=(oldNotional+shortNotional)/g.sh[id];
+        g.tr.push([t,id,'short']);g.last=t;
+      }
+    }
+    beep([[440,.07,0],[349,.11,.05]]);
+  }
+  uiN();
+}
+
+function stepN(){
+  const g=G,t=g.t,v=Math.max(0,valN(g,t));
+  let grossExp=0,sq=0;
+  AS.forEach(a=>{
+    const exp=(g.u[a.id]+g.sh[a.id])*g.px[a.id][t];
+    grossExp+=exp;
+    if(v>0){const w=exp/v;sq+=w*w}
+  });
+  if(v>0){
+    const cashW=Math.max(0,1-grossExp/v);
+    sq+=cashW*cashW;
+  }
+  g.vals.push(v);
+  g.hhi.push(sq);
+  g.inv.push(v>0?Math.min(1,grossExp/v):0);
+
+  // Auto-liquidate if net equity ever hits zero
+  if(v<=0&&t<N2){
+    AS.forEach(a=>{g.u[a.id]=0;g.sh[a.id]=0});
+    g.cash=0;
+  }
+
+  while(g.ei<g.ev.length&&g.ev[g.ei].t<=t){
+    const e=g.ev[g.ei++];
+    banner(e.txt,e.type==='n'||e.type==='x');
+    g.feed.unshift(Math.round(t/10)+'s: '+e.txt);
+    $('#feed').innerHTML=g.feed.slice(0,4).map(x=>'<li>'+x+'</li>').join('');
+    if(e.txt.includes('hack')&&t>0){
+      const prevV=valN(g,t-1);
+      if(prevV>0)g.ms=(g.u.MOON*g.px.MOON[t-1])/prevV;
+    }
+  }
+  uiN();
+}
+
+function uiN(){
+  const g=G,t=g.t,v=Math.max(0,valN(g,t)),c=(v/1e6-1)*100,e=$('#nc');
+  $('#nv').textContent=R(v);
+  e.textContent=(c>=0?'▲ up ':'▼ down ')+Math.abs(c).toFixed(1)+'%';
+  e.className=c>=0?'u':'d';
+
+  const remSec=Math.ceil((N2-t)/10);
+  $('#ns').textContent='Streak '+Math.round((t-g.last)/10)+'s · '+Math.floor(remSec/60)+':'+String(remSec%60).padStart(2,'0')+' left';
+  $('#npz').disabled=g.st!=='play';
+
+  // Show current market chapter pill
+  const curReg=g.regimes.find(rg=>t>=rg.start&&t<=rg.end)||g.regimes[g.regimes.length-1];
+  $('#n-regime').textContent=curReg.label;
+
+  AS.forEach(a=>{
+    const p=g.px[a.id][t],ch=(p/g.px[a.id][0]-1)*100;
+    const rowEl=document.querySelector('#rows .as[data-i="'+a.id+'"]');
+    const badgeEl=$('#badge-'+a.id);
+    const rightEl=$('#r-'+a.id);
+
+    $('#i-'+a.id).innerHTML=p.toFixed(1)+' · <span class="'+(ch>=0?'u':'d')+'">'+(ch>=0?'▲ ':'▼ ')+Math.abs(ch).toFixed(0)+'%</span>';
+
+    rowEl.classList.remove('sqz');
+    if(g.u[a.id]>0){
+      const curVal=g.u[a.id]*p;
+      const pnl=(p-g.lEntry[a.id])*g.u[a.id];
+      badgeEl.innerHTML='<span class="pos-pill pos-long">LONG ▲</span>';
+      rightEl.innerHTML='<span class="as-pnl '+(pnl>=0?'u':'d')+'">'+(pnl>=0?'+':'')+R(pnl)+'</span><span class="as-val">'+R(curVal)+'</span>';
+    }else if(g.sh[a.id]>0){
+      const curVal=g.sh[a.id]*p;
+      const pnl=(g.sEntry[a.id]-p)*g.sh[a.id];
+      const lossPct=(p/g.sEntry[a.id]-1);
+      if(lossPct>=0.12){rowEl.classList.add('sqz');g.squeezed=true}
+      badgeEl.innerHTML='<span class="pos-pill pos-short">SHORT ▼</span>';
+      rightEl.innerHTML='<span class="as-pnl '+(pnl>=0?'u':'d')+'">'+(pnl>=0?'+':'')+R(pnl)+'</span><span class="as-val">Short '+R(curVal)+'</span>';
+    }else{
+      badgeEl.innerHTML='';
+      rightEl.innerHTML='<span class="as-val">—</span>';
+    }
+  });
+
+  $('#cs').textContent=R(g.cash);
+  document.querySelectorAll('#rows .as').forEach(d=>d.classList.toggle('sel',d.dataset.i===g.sel));
+
+  const selA=AS.find(a=>a.id===g.sel);
+  const p=g.px[g.sel][t];
+  const amt=amtN();
+  const hasLong=g.u[g.sel]>0;
+  const hasShort=g.sh[g.sel]>0;
+  const shortRoom=maxShortAllowed(g,t);
+
+  let helper='Selected: '+selA.n+'. ';
+  if(hasLong)helper+='You are LONG '+R(g.u[g.sel]*p)+'. Buy adds more, Short flips down, Close cashes out.';
+  else if(hasShort)helper+='You are SHORT '+R(g.sh[g.sel]*p)+'. Buy covers it, Short adds more, Close cashes out.';
+  else helper+='Buy ▲ bets price rises ('+R(Math.min(g.cash,amt))+'). Short ▼ bets price falls ('+R(Math.min(shortRoom,amt))+').';
+  $('#nsel').textContent=helper;
+
+  $('#nbuy').disabled=(!hasShort&&g.cash<1)||amt<1;
+  $('#nshort').disabled=(!hasLong&&shortRoom<1)||amt<1;
+  $('#nclose').disabled=!hasLong&&!hasShort;
+}
+
+function frameN(now){
+  const g=G;if(!g||g.st!=='play'||MODE!=='n')return;
+  g.acc+=Math.min(now-g.lt,250);g.lt=now;
+  const ms=$('#calm').checked?200:100;
+  while(g.acc>=ms&&g.t<N2){g.acc-=ms;g.t++;stepN()}
+  if(g.t>=N2)return finishN();
+  requestAnimationFrame(frameN);
+}
+
 function pauseN(){if(G&&G.st==='play'){G.st='paused';$('#not').textContent='Paused';$('#nob').hidden=false;$('#nov').hidden=false}}
 function resumeN(){if(!G||G.st!=='paused')return;G.st='counting';$('#nob').hidden=true;let n=3;
  const k=()=>{if(!G||G.st!=='counting')return;if(n){$('#not').textContent=n--;setTimeout(k,1000)}else{$('#nov').hidden=true;G.st='play';G.lt=performance.now();G.acc=0;requestAnimationFrame(frameN)}};k()}
-function finishN(){const g=G;g.st='done';const X=g.px.FUND,bh=1e6*X[N2]/X[0],fin=g.vals[N2],reg=bh-fin,dd=-maxDD(g.vals).depth*100,fz=fearZone(X,CFG.fear),ft=g.vals.map((_,t)=>t).filter(t=>fz[t]),
- nerve=ft.length?100*ft.reduce((s,t)=>s+g.inv[t],0)/ft.length:null,rn=g.ev.filter(e=>e[1]==='r'||e[1]==='n'),re=rn.filter(e=>g.tr.some(x=>x[0]>=e[0]&&x[0]<=e[0]+Math.round(20*F))).length,
- disc=100*(1-re/rn.length),avg=g.hhi.reduce((s,x)=>s+x,0)/g.hhi.length,div=100*(1-(avg-1/6)/(1-1/6)),pat=100*Math.max(0,1-g.tr.length*50/N2),
- st=s=>'★'.repeat(Math.round(s/20))+'☆'.repeat(5-Math.round(s/20))+' ('+Math.round(s)+')',safe=g.ms===null||g.ms<=.2;
- show('R');$('#rv').textContent='Report card';$('#rhd').textContent='Final value '+R(fin);
- $('#rb').textContent=['Nerve '+(nerve===null?'n/a':st(nerve)),'Discipline '+st(disc),'Diversification '+st(div),'Patience '+st(pat)].join('\n');
- $('#ry').textContent=R(fin);$('#rho').textContent=R(bh);
- $('#rd').textContent=Math.abs(reg)<1?'Same as the Market Fund hold':reg>0?'▼ Behind the Market Fund hold by '+R(reg):'▲ Ahead of the Market Fund hold by '+R(-reg);
- $('#rw').textContent='Worst drop '+dd.toFixed(0)+'%. Permanent loss avoided: '+(safe?'yes':'no')+'. Holding means all in the Market Fund with no trades. Event effects are stylised for the game, not predictions. Real markets are messier.';
- $('#dc').textContent='Educational game with fake money. Not financial advice.';$('#lv2').textContent='Report card. Final value '+R(fin)+'.';
- plot($('#rcv'),[g.vals,X.map(p=>1e6*p/X[0])],[reg>0?'dn':'up','mu'],1e6);
- CARD={t:'Report card',sub:(reg>0?'Behind the Market Fund hold by ':'Ahead of the Market Fund hold by ')+R(Math.abs(reg)),held:null,a:g.vals,b:X.map(p=>1e6*p/X[0]),behind:reg>0};SH='I played Diamond Hands: Rumour Mill. Final '+R(fin)+' vs '+R(bh)+' for just holding the Market Fund. Which headlines would you trade?'}
+
+function finishN(){
+  const g=G;g.st='done';
+  // Add any unrealized short P&L at the bell
+  AS.forEach(a=>{
+    if(g.sh[a.id]>0)g.shortProfit+=(g.sEntry[a.id]-g.px[a.id][N2])*g.sh[a.id];
+  });
+  const X=g.px.FUND,bh=1e6*X[N2]/X[0],fin=Math.max(0,g.vals[N2]),reg=bh-fin,dd=-maxDD(g.vals).depth*100;
+  const fz=fearZone(X,CFG.fear),ft=g.vals.map((_,t)=>t).filter(t=>fz[t]);
+  const nerve=ft.length?100*ft.reduce((s,t)=>s+g.inv[t],0)/ft.length:null;
+  const rn=g.ev.filter(e=>e.type==='r'||e.type==='n');
+  const re=rn.length?rn.filter(e=>g.tr.some(x=>x[0]>=e.t&&x[0]<=e.t+200)).length:0;
+  const disc=rn.length?100*(1-re/rn.length):100;
+  const avg=g.hhi.reduce((s,x)=>s+x,0)/g.hhi.length;
+  const div=100*Math.max(0,Math.min(1,1-(avg-1/6)/(1-1/6)));
+  const pat=100*Math.max(0,1-g.tr.length*35/N2);
+  const st=s=>'★'.repeat(Math.round(s/20))+'☆'.repeat(5-Math.round(s/20))+' ('+Math.round(s)+')';
+  const safe=g.ms===null||g.ms<=.2;
+  const usedShort=g.tr.some(x=>x[2]==='short');
+
+  show('R');$('#rv').textContent='Report card';$('#rhd').textContent='Final value '+R(fin);
+  const lines=[
+    'Nerve '+(nerve===null?'n/a':st(nerve)),
+    'Discipline '+st(disc),
+    'Diversification '+st(div),
+    'Patience '+st(pat)
+  ];
+  if(usedShort)lines.push('Short Selling P&L: '+(g.shortProfit>=0?'+':'')+R(g.shortProfit));
+  $('#rb').textContent=lines.join('\n');
+  $('#ry').textContent=R(fin);$('#rho').textContent=R(bh);
+  $('#rd').textContent=Math.abs(reg)<1?'Same as the Market Fund hold':reg>0?'▼ Behind the Market Fund hold by '+R(reg):'▲ Ahead of the Market Fund hold by '+R(-reg);
+  $('#rw').textContent='Worst drop '+dd.toFixed(0)+'%. Permanent loss avoided: '+(safe?'yes':'no')+(g.squeezed?' (Caught in a short squeeze!).':'.')+' Holding means all in the Market Fund with no trades. Event effects are stylised for the game.';
+  $('#dc').textContent='Educational game with fake money. Not financial advice.';$('#lv2').textContent='Report card. Final value '+R(fin)+'.';
+  plot($('#rcv'),[g.vals,X.map(p=>1e6*p/X[0])],[reg>0?'dn':'up','mu'],1e6);
+  CARD={t:'Report card',sub:(reg>0?'Behind the Market Fund hold by ':'Ahead of the Market Fund hold by ')+R(Math.abs(reg)),held:null,a:g.vals,b:X.map(p=>1e6*p/X[0]),behind:reg>0};
+  SH='I played Diamond Hands: Rumour Mill. Final '+R(fin)+' vs '+R(bh)+' for just holding the Market Fund. Would you buy or short the headlines?';
+}
 
 /* ===== Wiring ===== */
 const hz=$('#hz');
@@ -805,7 +1200,10 @@ $('#go').onclick=()=>newGame(false);$('#dl').onclick=()=>newGame(true);$('#kd').
 $('#nw').onclick=()=>{beep([[660,.1,0],[880,.14,.06]]);MODE='n';$('#no').hidden=false;$('#nov').hidden=true;$('#npz').disabled=true;$('#ns').textContent='5:00';show('N')};$('#p1').onclick=()=>newN('fund');
 $('#ag').onclick=()=>MODE==='n'?newN(G.pre):newGame(S.daily,S.kid);$('#mn').onclick=backToMenu;
 $('#bk').onclick=backToMenu;$('#nbk').onclick=backToMenu;
-$('#rows').onclick=e=>{const r=e.target.closest('.as'),b=r&&r.querySelector('button');if(b&&G){G.sel=b.dataset.i;uiN()}};$('#nbuy').onclick=()=>{if(G&&G.st==='play')tradeN(G.sel,1)};$('#nsell').onclick=()=>{if(G&&G.st==='play')tradeN(G.sel,-1)};
+$('#rows').onclick=e=>{const r=e.target.closest('.as');if(r&&r.dataset.i&&r.dataset.i!=='CASH'&&G){G.sel=r.dataset.i;uiN()}};
+$('#nbuy').onclick=()=>{if(G&&G.st==='play')tradeN(G.sel,1)};
+$('#nshort').onclick=()=>{if(G&&G.st==='play')tradeN(G.sel,-1)};
+$('#nclose').onclick=()=>{if(G&&G.st==='play')tradeN(G.sel,0)};
 $('#pgo').onclick=()=>{if(S&&S.state==='ready')begin()};
 $('#by').onclick=()=>{if(!S)return;if(S.state==='ready')return begin();if(S.state==='playing'){S.want=true;rec();ui()}};
 $('#sl').onclick=()=>{if(S&&S.state==='playing'){S.want=false;rec();ui()}};
@@ -846,6 +1244,15 @@ $('#sd').onclick=async()=>{let ok=false;try{const bl=CV&&await new Promise(r=>CV
 $('#sx').onclick=()=>{$('#shp').hidden=true};
 $('#rm').onchange=e=>document.body.classList.toggle('rm',e.target.checked);
 const fmtA=n=>R(n).slice(1);
-$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b||!G)return;$('#amt').value=fmtA(b.dataset.a==='all'?Math.floor(G.cash):+b.dataset.a);uiN()};
+$('#chips').onclick=e=>{
+  const b=e.target.closest('button');if(!b||!G)return;
+  if(b.dataset.a==='all'){
+    const maxVal=Math.max(Math.floor(G.cash),Math.floor(maxShortAllowed(G,G.t)));
+    $('#amt').value=fmtA(maxVal);
+  }else{
+    $('#amt').value=fmtA(+b.dataset.a);
+  }
+  uiN();
+};
 $('#amt').oninput=()=>{if(G&&MODE==='n')uiN()};$('#amt').onblur=()=>{$('#amt').value=fmtA(amtN())};
 </script></body></html>
